@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "406897151624",
+    "project_id": "birbankapp-d1083",
+    "storage_bucket": "birbankapp-d1083.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:406897151624:android:822bf694edde5e6daad93d",
+        "android_client_info": {
+          "package_name": "com.example.birbank_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCb4JKU8RvnkdUl6C1OV6W_FTNaJjuBTtE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

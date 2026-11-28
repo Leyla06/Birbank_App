@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.Birbank_App" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#FF003A</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/channels4_profile</item>
+        <item name="postSplashScreenTheme">@style/Theme.Birbank_App</item>
+    </style>
+</resources>

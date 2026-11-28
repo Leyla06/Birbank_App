@@ -1,0 +1,56 @@
+package com.example.birbank_app.presentation.navigation
+
+import android.net.Uri
+
+object Routes {
+    const val ARG_PHONE = "phone"
+    const val ARG_TARGET = "target"
+    const val ARG_TYPE = "type"
+    const val ARG_AMOUNT = "amount"
+    const val ARG_CURRENCY = "currency"
+
+    const val ARG_CARD_ID = "cardId"
+
+    const val HISTORY = "history_screen/{$ARG_PHONE}"
+    const val SPLASH = "splash_screen"
+    const val LOGIN = "login_screen"
+    const val OTP = "otp_screen/{$ARG_PHONE}"
+    const val CREATE_PIN = "create_pin_screen/{$ARG_PHONE}"
+    const val BIOMETRIC = "biometric_screen/{$ARG_PHONE}"
+    const val PIN_LOGIN = "pin_login_screen/{$ARG_PHONE}"
+
+    const val HOME = "home_screen/{$ARG_PHONE}"
+    const val BENEFITS = "benefits_screen/{$ARG_PHONE}"
+    const val QR_PAY = "qr_pay_screen/{$ARG_PHONE}"
+    const val PAYMENTS = "payments_screen/{$ARG_PHONE}"
+    const val MORE = "more_screen/{$ARG_PHONE}"
+    const val TRANSFER_RECIPIENT = "transfer_recipient_screen/{$ARG_PHONE}"
+    const val TRANSFER_AMOUNT = "transfer_amount_screen/{$ARG_PHONE}/{$ARG_TARGET}/{$ARG_TYPE}"
+    const val TRANSFER_SUCCESS =
+        "transfer_success_screen/{$ARG_PHONE}/{$ARG_TARGET}/{$ARG_TYPE}/{$ARG_AMOUNT}/{$ARG_CURRENCY}"
+    const val CARD_DETAILS = "card_details_screen/{$ARG_PHONE}/{$ARG_CARD_ID}"
+
+    val bottomBarRoutes = setOf(HOME, BENEFITS, QR_PAY, PAYMENTS, MORE)
+
+    fun otp(phone: String) = "otp_screen/${Uri.encode(phone)}"
+    fun createPin(phone: String) = "create_pin_screen/${Uri.encode(phone)}"
+    fun biometric(phone: String) = "biometric_screen/${Uri.encode(phone)}"
+    fun pinLogin(phone: String) = "pin_login_screen/${Uri.encode(phone)}"
+
+    fun home(phone: String) = "home_screen/${Uri.encode(phone)}"
+    fun benefits(phone: String) = "benefits_screen/${Uri.encode(phone)}"
+    fun qrPay(phone: String) = "qr_pay_screen/${Uri.encode(phone)}"
+    fun payments(phone: String) = "payments_screen/${Uri.encode(phone)}"
+    fun more(phone: String) = "more_screen/${Uri.encode(phone)}"
+
+    fun history(phone: String) = "history_screen/${Uri.encode(phone)}"
+
+    fun transferRecipient(phone: String) = "transfer_recipient_screen/${Uri.encode(phone)}"
+    fun transferAmount(phone: String, target: String, type: String) =
+        "transfer_amount_screen/${Uri.encode(phone)}/${Uri.encode(target)}/${Uri.encode(type)}"
+
+    fun transferSuccess(phone: String, target: String, type: String, amountMinor: Long, currency: String) =
+        "transfer_success_screen/${Uri.encode(phone)}/${Uri.encode(target)}/${Uri.encode(type)}/$amountMinor/${Uri.encode(currency)}"
+    fun cardDetails(phone: String, cardId: String) =
+        "card_details_screen/${Uri.encode(phone)}/${Uri.encode(cardId)}"
+}
