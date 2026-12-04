@@ -8,4 +8,13 @@ object PhoneNumber {
         nationalNumber.length == NATIONAL_LENGTH && nationalNumber.all(Char::isDigit)
 
     fun toInternational(nationalNumber: String): String = COUNTRY_CODE + nationalNumber
+
+    fun normalizePhone(raw: String): String {
+        val digits = raw.filter(Char::isDigit)
+        return when {
+            digits.length == 12 && digits.startsWith("994") -> digits.removePrefix("994")
+            digits.length == 10 && digits.startsWith("0") -> digits.drop(1)
+            else -> digits
+        }
+    }
 }

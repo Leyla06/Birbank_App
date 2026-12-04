@@ -1,7 +1,5 @@
 package com.example.birbank_app.domain.model
 
-import com.google.firebase.firestore.PropertyName
-
 data class BankCard(
     val id: String,
     val name: String,

@@ -3,8 +3,8 @@ package com.example.birbank_app.data.repository
 import android.content.Context
 import android.provider.ContactsContract
 import com.example.birbank_app.domain.model.Contact
+import com.example.birbank_app.domain.model.PhoneNumber.normalizePhone
 import com.example.birbank_app.domain.repository.ContactsRepository
-import com.example.birbank_app.presentation.utils.normalizePhone
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

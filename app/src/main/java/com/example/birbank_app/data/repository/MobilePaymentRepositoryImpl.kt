@@ -4,9 +4,9 @@ import com.example.birbank_app.core.suspendRunCatching
 import com.example.birbank_app.domain.model.Contact
 import com.example.birbank_app.domain.model.MobileLastPayment
 import com.example.birbank_app.domain.model.MobilePaymentCatalog
+import com.example.birbank_app.domain.model.PhoneNumber.normalizePhone
 import com.example.birbank_app.domain.repository.ContactsRepository
 import com.example.birbank_app.domain.repository.MobilePaymentRepository
-import com.example.birbank_app.presentation.utils.normalizePhone
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine

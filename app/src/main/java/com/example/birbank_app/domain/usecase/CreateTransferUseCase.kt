@@ -17,7 +17,7 @@ class CreateTransferUseCase @Inject constructor(
             transfer.senderPhone.isBlank() ||
             transfer.sourceCardId.isBlank()
         ) {
-            return Result.failure(IllegalArgumentException("Yanlış köçürmə məlumatı"))
+            return Result.failure(IllegalArgumentException("Invalid transfer"))
         }
         val result = transferRepository.createTransfer(transfer)
         if (result.isSuccess) {

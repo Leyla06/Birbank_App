@@ -6,4 +6,3 @@ data class Contact(
     val phone: String
 )
 
-enum class PhoneTransferMethod { M10, BIRBANK }

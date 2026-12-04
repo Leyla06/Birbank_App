@@ -7,8 +7,10 @@ import com.example.birbank_app.domain.model.BankCard
 import com.example.birbank_app.domain.model.Loan
 import com.example.birbank_app.domain.model.MarketProduct
 import com.example.birbank_app.domain.model.MobileNumber
-import com.example.birbank_app.domain.repository.CardRepository
-import com.example.birbank_app.domain.repository.HomeRepository
+import com.example.birbank_app.domain.usecase.GetMarketProductsUseCase
+import com.example.birbank_app.domain.usecase.ObserveMobileNumbersUseCase
+import com.example.birbank_app.domain.usecase.ObserveCardsUseCase
+import com.example.birbank_app.domain.usecase.ObserveLoansUseCase
 import com.example.birbank_app.presentation.base.BaseViewModel
 import com.example.birbank_app.presentation.navigation.Routes
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -24,19 +26,16 @@ data class HomeUiState(
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
-    homeRepository: HomeRepository,
-    cardRepository: CardRepository
+    observeCards: ObserveCardsUseCase,
+    observeLoans: ObserveLoansUseCase,
+    observeMobileNumbers: ObserveMobileNumbersUseCase,
+    getMarketProducts: GetMarketProductsUseCase
 ) : BaseViewModel<HomeUiState>(HomeUiState()) {
     init {
         val phone = savedStateHandle.get<String>(Routes.ARG_PHONE).orEmpty()
-        cardRepository.observeCards(phone)
-            .collectUiState(R.string.home_load_error) { copy(cards = it) }
-        homeRepository.observeLoans(phone)
-            .collectUiState(R.string.home_load_error) { copy(loans = it) }
-        homeRepository.observeMobileNumbers(phone)
-            .collectUiState(R.string.home_load_error) { copy(mobileNumbers = it) }
-        execute(R.string.home_load_error, reduce = { copy(products = it) }) {
-            homeRepository.getMarketProducts()
-        }
+        observeCards(phone).collectUiState(R.string.home_load_error) { copy(cards = it) }
+        observeLoans(phone).collectUiState(R.string.home_load_error) { copy(loans = it) }
+        observeMobileNumbers(phone).collectUiState(R.string.home_load_error) { copy(mobileNumbers = it) }
+        execute(R.string.home_load_error, reduce = { copy(products = it) }) { getMarketProducts() }
     }
 }

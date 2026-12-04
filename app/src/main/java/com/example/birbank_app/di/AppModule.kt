@@ -85,6 +85,9 @@ abstract class AppModule {
     @Binds @Singleton
     abstract fun bindCardBlockRepository(impl: CardBlockRepositoryImpl): CardBlockRepository
 
+    @Binds @Singleton
+    abstract fun bindCurrencyRepository(impl: CurrencyRepositoryImpl): CurrencyRepository
+
     companion object {
         @Provides
         @Singleton
