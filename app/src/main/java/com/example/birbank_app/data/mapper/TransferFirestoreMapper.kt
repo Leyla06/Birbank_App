@@ -14,3 +14,11 @@ fun Transfer.toFirestoreMap(): Map<String, Any> = hashMapOf(
     "sourceCardLast4" to sourceCardLast4,
     "createdAt" to FieldValue.serverTimestamp()
 )
+fun Transfer.toHistoryMap(): Map<String, Any> = hashMapOf(
+    "title" to recipient,
+    "category" to "OTHER",
+    "type" to "EXPENSE",
+    "amount" to amountMinor / 100.0,
+    "currency" to currency.name,
+    "createdAt" to FieldValue.serverTimestamp()
+)

@@ -12,4 +12,5 @@ interface SessionRepository {
     suspend fun resetFailedAttempts()
     suspend fun saveFullName(name: String)
     suspend fun clear()
+    suspend fun signOut()
 }

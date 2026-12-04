@@ -9,7 +9,6 @@ import javax.inject.Inject
 class SessionRepositoryImpl @Inject constructor(
     private val local: SessionLocalDataSource
 ) : SessionRepository {
-
     override suspend fun getSession(): Session? {
         val phone = local.getPhone() ?: return null
         if (local.getPinHash() == null) return null
@@ -37,4 +36,5 @@ class SessionRepositoryImpl @Inject constructor(
     override suspend fun saveFullName(name: String) = local.saveFullName(name)
     override suspend fun resetFailedAttempts() = local.setFailedAttempts(0)
     override suspend fun clear() = local.clear()
+    override suspend fun signOut() = clear()
 }

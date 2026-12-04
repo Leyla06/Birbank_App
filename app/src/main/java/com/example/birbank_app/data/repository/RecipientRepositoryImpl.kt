@@ -11,7 +11,6 @@ import javax.inject.Inject
 class RecipientRepositoryImpl @Inject constructor(
     private val remote: RecipientRemoteDataSource
 ) : RecipientRepository {
-
     override fun observeFrequentRecipients(phoneNumber: String): Flow<List<Recipient>> =
         remote.observeFrequentRecipients(phoneNumber).map { list ->
             list.sortedByDescending { it.lastUsedAt?.seconds ?: 0L }

@@ -2,6 +2,7 @@ package com.example.birbank_app.presentation.viewmodel
 
 import com.example.birbank_app.domain.model.Benefits
 import com.example.birbank_app.domain.usecase.ObserveBenefitsUseCase
+import com.example.birbank_app.presentation.screen.benefits.BenefitsViewModel
 import com.example.birbank_app.presentation.utils.MainDispatcherRule
 import com.example.birbank_app.presentation.utils.sampleBenefits
 import io.mockk.every

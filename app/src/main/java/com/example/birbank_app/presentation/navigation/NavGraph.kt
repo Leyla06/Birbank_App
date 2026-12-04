@@ -9,28 +9,41 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.example.birbank_app.presentation.ui.components.CardAction
-import com.example.birbank_app.presentation.ui.components.HomeQuickAction
-import com.example.birbank_app.presentation.ui.components.HomeService
-import com.example.birbank_app.presentation.ui.components.MoreAction
-import com.example.birbank_app.presentation.ui.components.PaymentsAction
-import com.example.birbank_app.presentation.ui.screen.BenefitsRoute
-import com.example.birbank_app.presentation.ui.screen.BiometricRoute
-import com.example.birbank_app.presentation.ui.screen.BirPayQrRoute
-import com.example.birbank_app.presentation.ui.screen.CreatePinRoute
-import com.example.birbank_app.presentation.ui.screen.HomeRoute
-import com.example.birbank_app.presentation.ui.screen.LoginRoute
-import com.example.birbank_app.presentation.ui.screen.MoreRoute
-import com.example.birbank_app.presentation.ui.screen.OtpRoute
-import com.example.birbank_app.presentation.ui.screen.PaymentsRoute
-import com.example.birbank_app.presentation.ui.screen.PinLoginRoute
-import com.example.birbank_app.presentation.ui.screen.SplashRoute
-import com.example.birbank_app.presentation.ui.screen.TransferAmountRoute
-import com.example.birbank_app.presentation.ui.screen.TransferRecipientRoute
-import com.example.birbank_app.presentation.ui.screen.TransferSuccessRoute
-import com.example.birbank_app.presentation.viewmodel.SplashDestination
-import com.example.birbank_app.presentation.ui.screen.CardDetailsRoute
-import com.example.birbank_app.presentation.ui.screen.HistoryRoute
+import com.example.birbank_app.domain.model.TransferType
+import com.example.birbank_app.presentation.screen.auth.biometric.BiometricRoute
+import com.example.birbank_app.presentation.screen.auth.login.LoginRoute
+import com.example.birbank_app.presentation.screen.auth.otp.OtpRoute
+import com.example.birbank_app.presentation.screen.auth.pin.CreatePinRoute
+import com.example.birbank_app.presentation.screen.auth.pin.PinLoginRoute
+import com.example.birbank_app.presentation.screen.benefits.BenefitsRoute
+import com.example.birbank_app.presentation.screen.cards.CardAction
+import com.example.birbank_app.presentation.screen.cards.CardDetailsRoute
+import com.example.birbank_app.presentation.screen.currency.CurrencyRatesRoute
+import com.example.birbank_app.presentation.screen.history.HistoryRoute
+import com.example.birbank_app.presentation.screen.home.HomeQuickAction
+import com.example.birbank_app.presentation.screen.home.HomeRoute
+import com.example.birbank_app.presentation.screen.home.HomeService
+import com.example.birbank_app.presentation.screen.mobile.MobilePaymentRoute
+import com.example.birbank_app.presentation.screen.more.MoreAction
+import com.example.birbank_app.presentation.screen.more.MoreRoute
+import com.example.birbank_app.presentation.screen.payments.PaymentsAction
+import com.example.birbank_app.presentation.screen.payments.PaymentsCategoryType
+import com.example.birbank_app.presentation.screen.payments.PaymentsRoute
+import com.example.birbank_app.presentation.screen.profile.ProfileAction
+import com.example.birbank_app.presentation.screen.profile.ProfileRoute
+import com.example.birbank_app.presentation.screen.qr.BirPayQrRoute
+import com.example.birbank_app.presentation.screen.queue.QueueRoute
+import com.example.birbank_app.presentation.screen.settings.AppSettingsAction
+import com.example.birbank_app.presentation.screen.settings.AppSettingsRoute
+import com.example.birbank_app.presentation.screen.settings.MoreSettingsAction
+import com.example.birbank_app.presentation.screen.settings.MoreSettingsRoute
+import com.example.birbank_app.presentation.screen.settings.SecurityAction
+import com.example.birbank_app.presentation.screen.settings.SecurityRoute
+import com.example.birbank_app.presentation.screen.splash.SplashDestination
+import com.example.birbank_app.presentation.screen.splash.SplashRoute
+import com.example.birbank_app.presentation.screen.transfers.TransferAmountRoute
+import com.example.birbank_app.presentation.screen.transfers.TransferRecipientRoute
+import com.example.birbank_app.presentation.screen.transfers.TransferSuccessRoute
 
 private val phoneArgs = listOf(navArgument(Routes.ARG_PHONE) { type = NavType.StringType })
 private val transferAmountArgs = phoneArgs + listOf(
@@ -108,12 +121,17 @@ fun NavGraph(
         composable(Routes.HOME, arguments = phoneArgs) { entry ->
             val phone = entry.phone()
             HomeRoute(
+                onProfileClick = {
+                    navController.navigate(Routes.profile(phone)) { launchSingleTop = true }
+                },
                 onAddProductClick = { },
                 onOrderCardClick = { },
                 onCardClick = { cardId -> navController.navigate(Routes.cardDetails(phone, cardId)) },
                 onServiceClick = { service ->
                     when (service) {
-                        HomeService.CURRENCY_EXCHANGE -> { }
+                        HomeService.CURRENCY_EXCHANGE ->
+                            navController.navigate(Routes.currencyRates(phone))
+
                         else -> Unit
                     }
                 },
@@ -124,6 +142,19 @@ fun NavGraph(
                         HomeQuickAction.HISTORY -> navController.navigate(Routes.history(phone))
                     }
                 }
+            )
+        }
+
+        composable(Routes.CURRENCY_RATES, arguments = phoneArgs) {
+            CurrencyRatesRoute(
+                onBackClick = { navController.popBackStack() },
+                onExchangeOfficesClick = { }
+            )
+        }
+
+        composable(Routes.ONLINE_QUEUE, arguments = phoneArgs) {
+            QueueRoute(
+                onBackClick = { navController.popBackStack() }
             )
         }
 
@@ -143,7 +174,13 @@ fun NavGraph(
                         Routes.transferAmount(phone, recipient.target, recipient.type.name)
                     )
                 },
-                onCategoryClick = { _ -> }
+                onCategoryClick = { paymentType ->
+                    when(paymentType) {
+                        PaymentsCategoryType.MOBILE_OPERATORS ->
+                            navController.navigate(Routes.mobilePayment(phone))
+                        else -> Unit
+                    }
+                }
             )
         }
 
@@ -185,8 +222,26 @@ fun NavGraph(
             MoreRoute(
                 onActionClick = { action ->
                     when (action) {
-                        MoreAction.EXCHANGE_MONEY -> {  }
-                        MoreAction.SETTINGS -> {  }
+                        MoreAction.ONLINE_QUEUE ->
+                            navController.navigate(Routes.onlineQueue(phone))
+                        MoreAction.EXCHANGE_MONEY ->
+                            navController.navigate(Routes.currencyRates(phone))
+                        MoreAction.SETTINGS -> {
+                            navController.navigate(Routes.moreSettings(phone))
+                        }
+                        else -> Unit
+                    }
+                }
+            )
+        }
+        composable(Routes.MORE_SETTINGS, arguments = phoneArgs) { entry ->
+            val phone = entry.phone()
+            MoreSettingsRoute(
+                onBackClick = { navController.popBackStack() },
+                onActionClick = { action ->
+                    when (action) {
+                        MoreSettingsAction.CHANGE_PASSCODE ->
+                            navController.navigate(Routes.createPin(phone))
                         else -> Unit
                     }
                 }
@@ -212,7 +267,15 @@ fun NavGraph(
                 onBackClick = { navController.popBackStack() },
                 onActionClick = { action ->
                     when (action) {
-                        CardAction.TRANSFER, CardAction.SEND -> { }
+                        CardAction.TRANSFER, CardAction.SEND -> {
+                            navController.navigate(Routes.transferRecipient(phone))
+                        }
+                        CardAction.PAYMENTS -> {
+                            navController.navigate(Routes.payments(phone))
+                        }
+                        CardAction.CHANGE_PIN -> {
+                            navController.navigate(Routes.createPin(phone))
+                        }
                         else -> Unit
                     }
                 }
@@ -223,11 +286,77 @@ fun NavGraph(
         }
         composable(Routes.BENEFITS, arguments = phoneArgs) {
             BenefitsRoute(
-                onBannerClick = {  },
-                onSeeAllClick = {  },
-                onCategoryClick = {  },
-                onPartnerClick = {  },
-                onPremiumClick = {  }
+                onBannerClick = { },
+                onSeeAllClick = { },
+                onCategoryClick = { },
+                onPartnerClick = { },
+                onPremiumClick = { }
+            )
+        }
+        composable(
+            route = Routes.PROFILE,
+            arguments = listOf(navArgument(Routes.ARG_PHONE) { type = NavType.StringType })
+        ) {
+            ProfileRoute(
+                onBackClick = { navController.popBackStack() },
+                onActionClick = { action ->
+                    when (action) {
+                        ProfileAction.BIR_ID -> { }
+                        ProfileAction.TRIPS -> { }
+                        ProfileAction.DOCUMENTS_DELIVERY -> { }
+                        ProfileAction.CONTRACTS -> { }
+                        ProfileAction.DELEGATIONS -> { }
+                        ProfileAction.OPEN_BANKING -> { }
+                        ProfileAction.APP_SETTINGS ->
+                            navController.navigate(Routes.APP_SETTINGS)
+                        ProfileAction.SECURITY ->
+                            navController.navigate(Routes.SECURITY)
+                    }
+                },
+                onSignedOut = {
+                    navController.navigate(Routes.LOGIN) {
+                        popUpTo(0) { inclusive = true }
+                    }
+                }
+            )
+        }
+        composable(Routes.APP_SETTINGS) {
+            AppSettingsRoute(
+                onBackClick = { navController.popBackStack() },
+                onActionClick = { action ->
+                    when (action) {
+                        AppSettingsAction.GOOGLE_PAY -> Unit
+                        AppSettingsAction.TERMS -> Unit
+                    }
+                }
+            )
+        }
+
+        composable(Routes.SECURITY) {
+            SecurityRoute(
+                onBackClick = { navController.popBackStack() },
+                onActionClick = { action ->
+                    when (action) {
+                        SecurityAction.CHANGE_PASSCODE,
+                        SecurityAction.ALLOWED_DEVICES,
+                        SecurityAction.REMOTE_ACCOUNT_RESTRICTION,
+                        SecurityAction.SECURE_TRANSFERS,
+                        SecurityAction.RESTRICT_MONEY_REQUESTS,
+                        SecurityAction.DELETE_PROFILE -> Unit
+                    }
+                }
+            )
+        }
+
+        composable(Routes.MOBILE_PAYMENT, arguments = phoneArgs) { entry ->
+            val phone = entry.phone()
+            MobilePaymentRoute(
+                onBackClick = { navController.popBackStack() },
+                onProceedToPayment = { targetPhone ->
+                    navController.navigate(
+                        Routes.transferAmount(phone, targetPhone, TransferType.BY_PHONE.name)
+                    )
+                }
             )
         }
     }

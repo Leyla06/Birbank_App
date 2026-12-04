@@ -24,11 +24,18 @@ object Routes {
     const val QR_PAY = "qr_pay_screen/{$ARG_PHONE}"
     const val PAYMENTS = "payments_screen/{$ARG_PHONE}"
     const val MORE = "more_screen/{$ARG_PHONE}"
+    const val MORE_SETTINGS = "more_settings_screen/{$ARG_PHONE}"
+    const val CURRENCY_RATES = "currency_rates_screen/{$ARG_PHONE}"
+    const val ONLINE_QUEUE = "online_queue_screen/{$ARG_PHONE}"
     const val TRANSFER_RECIPIENT = "transfer_recipient_screen/{$ARG_PHONE}"
     const val TRANSFER_AMOUNT = "transfer_amount_screen/{$ARG_PHONE}/{$ARG_TARGET}/{$ARG_TYPE}"
     const val TRANSFER_SUCCESS =
         "transfer_success_screen/{$ARG_PHONE}/{$ARG_TARGET}/{$ARG_TYPE}/{$ARG_AMOUNT}/{$ARG_CURRENCY}"
     const val CARD_DETAILS = "card_details_screen/{$ARG_PHONE}/{$ARG_CARD_ID}"
+    const val PROFILE = "profile/{$ARG_PHONE}"
+    const val APP_SETTINGS = "app_settings"
+    const val SECURITY = "security"
+    const val MOBILE_PAYMENT = "mobile_payment_screen/{$ARG_PHONE}"
 
     val bottomBarRoutes = setOf(HOME, BENEFITS, QR_PAY, PAYMENTS, MORE)
 
@@ -42,9 +49,10 @@ object Routes {
     fun qrPay(phone: String) = "qr_pay_screen/${Uri.encode(phone)}"
     fun payments(phone: String) = "payments_screen/${Uri.encode(phone)}"
     fun more(phone: String) = "more_screen/${Uri.encode(phone)}"
-
+    fun moreSettings(phone: String) = "more_settings_screen/${Uri.encode(phone)}"
+    fun currencyRates(phone: String) = "currency_rates_screen/${Uri.encode(phone)}"
+    fun onlineQueue(phone: String) = "online_queue_screen/${Uri.encode(phone)}"
     fun history(phone: String) = "history_screen/${Uri.encode(phone)}"
-
     fun transferRecipient(phone: String) = "transfer_recipient_screen/${Uri.encode(phone)}"
     fun transferAmount(phone: String, target: String, type: String) =
         "transfer_amount_screen/${Uri.encode(phone)}/${Uri.encode(target)}/${Uri.encode(type)}"
@@ -53,4 +61,6 @@ object Routes {
         "transfer_success_screen/${Uri.encode(phone)}/${Uri.encode(target)}/${Uri.encode(type)}/$amountMinor/${Uri.encode(currency)}"
     fun cardDetails(phone: String, cardId: String) =
         "card_details_screen/${Uri.encode(phone)}/${Uri.encode(cardId)}"
+    fun profile(phone: String) = "profile/$phone"
+    fun mobilePayment(phone: String) = "mobile_payment_screen/${Uri.encode(phone)}"
 }

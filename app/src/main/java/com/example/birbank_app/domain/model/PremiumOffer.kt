@@ -7,3 +7,4 @@ data class PremiumOffer(
     val colorStartHex: String,
     val colorEndHex: String
 )
+enum class PremiumBrand { VISA, MASTERCARD }

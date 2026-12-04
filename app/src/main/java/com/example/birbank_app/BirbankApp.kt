@@ -3,6 +3,7 @@ package com.example.birbank_app
 import android.app.Application
 import android.content.pm.ApplicationInfo
 import com.example.birbank_app.data.remote.BenefitsSeeder
+import com.example.birbank_app.domain.repository.SettingsRepository
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -12,15 +13,11 @@ import javax.inject.Inject
 
 @HiltAndroidApp
 class BirbankApp : Application() {
-    @Inject
-    lateinit var benefitsSeeder: BenefitsSeeder
+
+    @Inject lateinit var settingsRepository: SettingsRepository
+
     override fun onCreate() {
         super.onCreate()
-        val isDebug = applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
-        if (isDebug) {
-            CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
-                runCatching { benefitsSeeder.seedIfEmpty() }
-            }
-        }
+        settingsRepository.applyStoredLanguage()
     }
 }

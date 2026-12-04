@@ -1,5 +1,6 @@
 package com.example.birbank_app.data.mapper
 
+import android.provider.BlockedNumberContract.isBlocked
 import com.example.birbank_app.data.remote.dto.BankCardDto
 import com.example.birbank_app.data.remote.dto.LoanDto
 import com.example.birbank_app.data.remote.dto.MarketProductDto
@@ -18,7 +19,8 @@ fun BankCardDto.toDomain() = BankCard(
     balance = balance,
     currency = currency,
     design = CardDesign.entries.firstOrNull { it.name == design } ?: CardDesign.CASHBACK,
-    receiveTransfersEnabled = receiveTransfersEnabled
+    receiveTransfersEnabled = receiveTransfersEnabled,
+    isBlocked = isBlocked
 )
 
 fun LoanDto.toDomain() = Loan(

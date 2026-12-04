@@ -17,4 +17,3 @@ data class BenefitCategory(
     val enabled: Boolean
 )
 
-enum class PremiumBrand { VISA, MASTERCARD }

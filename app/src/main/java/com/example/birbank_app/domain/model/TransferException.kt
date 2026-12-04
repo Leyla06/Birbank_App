@@ -1,5 +1,5 @@
 package com.example.birbank_app.domain.model
 
-class InsufficientFundsException : Exception("Kartda kifayət qədər vəsait yoxdur")
-class CardNotFoundException : Exception("Kart tapılmadı")
-class CurrencyMismatchException : Exception("Kartın valyutası köçürmə valyutası ilə uyğun deyil")
+class InsufficientFundsException : Exception("Insufficient funds on the card")
+class CardNotFoundException : Exception("Card not found")
+class CurrencyMismatchException : Exception("Card currency does not match transfer currency")

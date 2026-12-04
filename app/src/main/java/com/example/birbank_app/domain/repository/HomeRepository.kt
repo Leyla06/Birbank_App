@@ -7,7 +7,6 @@ import com.example.birbank_app.domain.model.MobileNumber
 import kotlinx.coroutines.flow.Flow
 
 interface HomeRepository {
-    fun observeCards(phoneNumber: String): Flow<List<BankCard>>
     fun observeLoans(phoneNumber: String): Flow<List<Loan>>
     fun observeMobileNumbers(phoneNumber: String): Flow<List<MobileNumber>>
     suspend fun getMarketProducts(): List<MarketProduct>

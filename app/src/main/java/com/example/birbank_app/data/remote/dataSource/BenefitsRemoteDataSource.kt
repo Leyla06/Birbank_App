@@ -31,7 +31,6 @@ class BenefitsRemoteDataSource @Inject constructor(
     ): Flow<List<T>> = callbackFlow {
         var query: Query = firestore.collection(collection).orderBy("order")
         if (limit != null) query = query.limit(limit)
-
         val registration = query.addSnapshotListener { snapshot, error ->
             if (error != null) {
                 close(error)
