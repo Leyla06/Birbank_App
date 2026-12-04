@@ -9,3 +9,8 @@ enum class AppLanguage(val tag: String) {
 }
 
 enum class AppTheme { LIGHT, DARK, SYSTEM }
+data class AppSettings(
+    val language: AppLanguage,
+    val theme: AppTheme,
+    val screenshotsAllowed: Boolean
+)

@@ -1,9 +1,11 @@
 package com.example.birbank_app.presentation.screen.settings
 
 import com.example.birbank_app.domain.model.AppLanguage
+import com.example.birbank_app.domain.model.AppSettings
 import com.example.birbank_app.domain.model.AppTheme
-import com.example.birbank_app.domain.repository.SessionRepository
-import com.example.birbank_app.domain.repository.SettingsRepository
+import com.example.birbank_app.domain.usecase.GetSessionUseCase
+import com.example.birbank_app.domain.usecase.SetBiometricEnabledUseCase
+import com.example.birbank_app.domain.usecase.SettingsUseCase
 import com.example.birbank_app.presentation.base.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -26,20 +28,21 @@ data class MoreSettingsUiState(
     val pendingTheme: AppTheme = theme
 )
 
+private fun AppSettings.toMoreSettingsUiState() = MoreSettingsUiState(
+    language = language,
+    theme = theme,
+    screenshotsAllowed = screenshotsAllowed
+)
+
 @HiltViewModel
 class MoreSettingsViewModel @Inject constructor(
-    private val settingsRepository: SettingsRepository,
-    private val sessionRepository: SessionRepository
-) : BaseViewModel<MoreSettingsUiState>(
-    MoreSettingsUiState(
-        language = settingsRepository.language.value,
-        theme = settingsRepository.theme.value,
-        screenshotsAllowed = settingsRepository.screenshotsAllowed.value
-    )
-) {
+    getSession: GetSessionUseCase,
+    private val settings: SettingsUseCase,
+    private val setBiometricEnabled: SetBiometricEnabledUseCase
+) : BaseViewModel<MoreSettingsUiState>(settings.getSettings().toMoreSettingsUiState()) {
     init {
         launchSafe(onError = {}) {
-            val enabled = sessionRepository.getSession()?.biometricEnabled ?: false
+            val enabled = getSession()?.biometricEnabled ?: false
             updateState { it.copy(biometricEnabled = enabled) }
         }
     }
@@ -61,22 +64,22 @@ class MoreSettingsViewModel @Inject constructor(
     fun onLanguageConfirm() {
         val language = currentState.pendingLanguage
         updateState { it.copy(sheet = null, language = language) }
-        settingsRepository.setLanguage(language)
+        settings.setLanguage(language)
     }
     fun onThemeConfirm() {
         val theme = currentState.pendingTheme
         updateState { it.copy(sheet = null, theme = theme) }
-        settingsRepository.setTheme(theme)
+        settings.setTheme(theme)
     }
     fun onBiometricChange(enabled: Boolean) {
         val previous = currentState.biometricEnabled
         updateState { it.copy(biometricEnabled = enabled) }
         launchSafe(onError = { updateState { s -> s.copy(biometricEnabled = previous) } }) {
-            sessionRepository.setBiometricEnabled(enabled)
+            setBiometricEnabled(enabled)
         }
     }
     fun onScreenshotsChange(allowed: Boolean) {
-        settingsRepository.setScreenshotsAllowed(allowed)
+        settings.setScreenshotsAllowed(allowed)
         updateState { it.copy(screenshotsAllowed = allowed) }
     }
 }

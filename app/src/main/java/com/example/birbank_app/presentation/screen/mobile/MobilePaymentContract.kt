@@ -4,7 +4,7 @@ import com.example.birbank_app.core.UiState
 import com.example.birbank_app.domain.model.Contact
 import com.example.birbank_app.domain.model.MobileLastPayment
 import com.example.birbank_app.domain.model.MobilePaymentCatalog
-import com.example.birbank_app.presentation.utils.normalizePhone
+import com.example.birbank_app.domain.model.PhoneNumber.normalizePhone
 
 enum class MobileStep {
     SELECTION,

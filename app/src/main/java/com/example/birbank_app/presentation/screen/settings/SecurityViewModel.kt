@@ -1,7 +1,8 @@
 package com.example.birbank_app.presentation.screen.settings
 
-import com.example.birbank_app.domain.repository.SessionRepository
-import com.example.birbank_app.domain.repository.SettingsRepository
+import com.example.birbank_app.domain.usecase.GetSessionUseCase
+import com.example.birbank_app.domain.usecase.SetBiometricEnabledUseCase
+import com.example.birbank_app.domain.usecase.SettingsUseCase
 import com.example.birbank_app.presentation.base.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -21,14 +22,15 @@ data class SecurityUiState(
 
 @HiltViewModel
 class SecurityViewModel @Inject constructor(
-    private val sessionRepository: SessionRepository,
-    private val settingsRepository: SettingsRepository
+    getSession: GetSessionUseCase,
+    private val settings: SettingsUseCase,
+    private val setBiometricEnabled: SetBiometricEnabledUseCase
 ) : BaseViewModel<SecurityUiState>(
-    SecurityUiState(screenshotsAllowed = settingsRepository.screenshotsAllowed.value)
+    SecurityUiState(screenshotsAllowed = settings.getSettings().screenshotsAllowed)
 ) {
     init {
         launchSafe(onError = {}) {
-            val enabled = sessionRepository.getSession()?.biometricEnabled ?: false
+            val enabled = getSession()?.biometricEnabled ?: false
             updateState { it.copy(biometricEnabled = enabled) }
         }
     }
@@ -36,11 +38,11 @@ class SecurityViewModel @Inject constructor(
         val previous = currentState.biometricEnabled
         updateState { it.copy(biometricEnabled = enabled) }
         launchSafe(onError = { updateState { s -> s.copy(biometricEnabled = previous) } }) {
-            sessionRepository.setBiometricEnabled(enabled)
+            setBiometricEnabled(enabled)
         }
     }
     fun onScreenshotsChange(allowed: Boolean) {
-        settingsRepository.setScreenshotsAllowed(allowed)
+        settings.setScreenshotsAllowed(allowed)
         updateState { it.copy(screenshotsAllowed = allowed) }
     }
 }

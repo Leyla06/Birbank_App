@@ -74,7 +74,7 @@ import com.example.birbank_app.core.isLoading
 import com.example.birbank_app.domain.model.Contact
 import com.example.birbank_app.domain.model.MobileLastPayment
 import com.example.birbank_app.presentation.theme.BirTheme
-import com.example.birbank_app.presentation.utils.normalizePhone
+import com.example.birbank_app.domain.model.PhoneNumber.normalizePhone
 
 @Composable
 fun MobilePaymentRoute(

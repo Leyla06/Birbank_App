@@ -41,7 +41,7 @@ import com.example.birbank_app.presentation.screen.payments.TransferTypeChip
 import com.example.birbank_app.presentation.screen.payments.toUi
 import com.example.birbank_app.presentation.screen.payments.transferTypes
 import com.example.birbank_app.presentation.theme.BirTheme
-import com.example.birbank_app.presentation.utils.normalizePhone
+import com.example.birbank_app.domain.model.PhoneNumber.normalizePhone
 
 @Composable
 fun TransferRecipientRoute(

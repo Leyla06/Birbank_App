@@ -10,10 +10,10 @@ import com.example.birbank_app.domain.repository.ContactsRepository
 import com.example.birbank_app.domain.usecase.ObserveRecipientsUseCase
 import com.example.birbank_app.presentation.base.BaseViewModel
 import com.example.birbank_app.presentation.navigation.Routes
-import com.example.birbank_app.presentation.utils.normalizePhone
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.first
 import javax.inject.Inject
+import com.example.birbank_app.domain.model.PhoneNumber.normalizePhone
 
 private const val CARD_LENGTH = 16
 private const val PHONE_MIN = 9

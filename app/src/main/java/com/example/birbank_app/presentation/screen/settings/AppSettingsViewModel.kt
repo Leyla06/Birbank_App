@@ -1,8 +1,9 @@
 package com.example.birbank_app.presentation.screen.settings
 
 import com.example.birbank_app.domain.model.AppLanguage
+import com.example.birbank_app.domain.model.AppSettings
 import com.example.birbank_app.domain.model.AppTheme
-import com.example.birbank_app.domain.repository.SettingsRepository
+import com.example.birbank_app.domain.usecase.SettingsUseCase
 import com.example.birbank_app.presentation.base.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -16,15 +17,13 @@ data class AppSettingsUiState(
     val pendingTheme: AppTheme = theme
 )
 
+private fun AppSettings.toAppSettingsUiState() =
+    AppSettingsUiState(language = language, theme = theme)
+
 @HiltViewModel
 class AppSettingsViewModel @Inject constructor(
-    private val settingsRepository: SettingsRepository
-) : BaseViewModel<AppSettingsUiState>(
-    AppSettingsUiState(
-        language = settingsRepository.language.value,
-        theme = settingsRepository.theme.value
-    )
-) {
+    private val settings: SettingsUseCase
+) : BaseViewModel<AppSettingsUiState>(settings.getSettings().toAppSettingsUiState()) {
     fun onLanguageClick() {
         updateState { it.copy(sheet = SettingsSheet.LANGUAGE, pendingLanguage = it.language) }
     }
@@ -43,11 +42,11 @@ class AppSettingsViewModel @Inject constructor(
     fun onLanguageConfirm() {
         val language = currentState.pendingLanguage
         updateState { it.copy(sheet = null, language = language) }
-        settingsRepository.setLanguage(language)
+        settings.setLanguage(language)
     }
     fun onThemeConfirm() {
         val theme = currentState.pendingTheme
         updateState { it.copy(sheet = null, theme = theme) }
-        settingsRepository.setTheme(theme)
+        settings.setTheme(theme)
     }
 }
