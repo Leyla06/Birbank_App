@@ -5,7 +5,7 @@ import com.example.birbank_app.R
 import com.example.birbank_app.core.UiState
 import com.example.birbank_app.domain.model.Recipient
 import com.example.birbank_app.domain.model.TransferType
-import com.example.birbank_app.domain.repository.RecipientRepository
+import com.example.birbank_app.domain.usecase.ObserveRecipientsUseCase
 import com.example.birbank_app.presentation.base.BaseViewModel
 import com.example.birbank_app.presentation.navigation.Routes
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -19,11 +19,11 @@ data class PaymentsUiState(
 @HiltViewModel
 class PaymentsViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
-    recipientRepository: RecipientRepository
+    observeRecipients: ObserveRecipientsUseCase
 ) : BaseViewModel<PaymentsUiState>(PaymentsUiState()) {
     init {
         val phone = savedStateHandle.get<String>(Routes.ARG_PHONE).orEmpty()
-        recipientRepository.observeFrequentRecipients(phone)
+        observeRecipients(phone)
             .collectUiState(R.string.payments_load_error) { copy(recipients = it) }
     }
     fun onTransferTypeSelected(type: TransferType) {

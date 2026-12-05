@@ -17,4 +17,12 @@ object PhoneNumber {
             else -> digits
         }
     }
+    fun operatorOf(number: String): String =
+        when (number.removePrefix(COUNTRY_CODE).take(2)) {
+            "50", "51", "10" -> "Azercell"
+            "55", "99" -> "Bakcell"
+            "70", "77" -> "Nar"
+            "60" -> "Naxtel"
+            else -> ""
+        }
 }

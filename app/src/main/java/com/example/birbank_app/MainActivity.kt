@@ -22,6 +22,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.birbank_app.domain.model.AppTheme
 import com.example.birbank_app.domain.repository.SettingsRepository
+import com.example.birbank_app.domain.usecase.SettingsUseCase
 import com.example.birbank_app.presentation.navigation.BottomNav
 import com.example.birbank_app.presentation.navigation.NavGraph
 import com.example.birbank_app.presentation.navigation.Routes
@@ -31,9 +32,7 @@ import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
-
-    @Inject lateinit var settings: SettingsRepository
-
+    @Inject lateinit var settings: SettingsUseCase
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()

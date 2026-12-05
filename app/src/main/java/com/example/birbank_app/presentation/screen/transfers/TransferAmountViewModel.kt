@@ -14,8 +14,8 @@ import com.example.birbank_app.domain.model.TransferCurrency
 import com.example.birbank_app.domain.model.TransferPurpose
 import com.example.birbank_app.domain.model.TransferType
 import com.example.birbank_app.domain.model.TransferValidation
-import com.example.birbank_app.domain.repository.CardRepository
 import com.example.birbank_app.domain.usecase.CreateTransferUseCase
+import com.example.birbank_app.domain.usecase.ObserveCardsUseCase
 import com.example.birbank_app.presentation.base.BaseViewModel
 import com.example.birbank_app.presentation.navigation.Routes
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -47,12 +47,12 @@ data class TransferAmountUiState(
 @HiltViewModel
 class TransferAmountViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
-    cardRepository: CardRepository,
+    observeCards: ObserveCardsUseCase,
     private val createTransfer: CreateTransferUseCase
 ) : BaseViewModel<TransferAmountUiState>(savedStateHandle.toInitialState()) {
     private val senderPhone = savedStateHandle.get<String>(Routes.ARG_PHONE).orEmpty()
     init {
-        cardRepository.observeCards(senderPhone).collectSafely(
+        observeCards(senderPhone).collectSafely(
             onError = { updateState { s -> s.copy(cardsResult = UiState.Error(R.string.home_load_error)) } }
         ) { cards ->
             updateState { state ->

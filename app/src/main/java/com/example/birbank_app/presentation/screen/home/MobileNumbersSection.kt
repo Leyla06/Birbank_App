@@ -129,8 +129,11 @@ private fun NumberRow(item: MobileNumber, onClick: () -> Unit) {
                 fontWeight = FontWeight.Medium,
                 color = colors.textPrimary
             )
-            if (item.operator.isNotBlank()) {
-                Text(text = item.operator, fontSize = 13.sp, color = colors.textSecondary)
+            val subtitle = listOf(item.name, item.operator)
+                .filter { it.isNotBlank() }
+                .joinToString(" • ")
+            if (subtitle.isNotEmpty()) {
+                Text(text = subtitle, fontSize = 13.sp, color = colors.textSecondary)
             }
         }
     }

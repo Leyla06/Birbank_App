@@ -35,7 +35,8 @@ fun LoanDto.toDomain() = Loan(
 fun MobileNumberDto.toDomain() = MobileNumber(
     id = id,
     number = number,
-    operator = operator
+    operator = operator,
+    name = name
 )
 
 fun MarketProductDto.toDomain(): MarketProduct {

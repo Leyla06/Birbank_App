@@ -259,7 +259,7 @@
     <string name="benefits_title">Benefits</string>
     <string name="benefits_special">Special offers for you</string>
     <string name="benefits_ecosystem">Ecosystem and partners</string>
-    <string name="benefits_all">All (%1$d)</string>
+    <string name="benefits_all">All</string>
     <string name="benefits_premium">Premium offers</string>
     <string name="benefits_popular_label">POPULAR</string>
     <string name="benefits_popular_title">Earn bonuses here</string>
@@ -371,4 +371,89 @@
     <string name="unblock_card_description" translatable="false">After unblocking, operations with this card will be available again.</string>
     <string name="cancel_action" translatable="false">Cancel</string>
     <string name="card_blocked_operation_error" translatable="false">This card is blocked. Unblock it to perform operations.</string>
+    <string name="partners_title" translatable="false">Partners</string>
+    <string name="partners_search" translatable="false">Search</string>
+    <string name="partners_empty" translatable="false">No partners found</string>
+    <string name="partners_load_error" translatable="false">Failed to load partners</string>
+    <string name="partners_installment" translatable="false">0%% up to %1$d month</string>
+    <string name="edv_back" translatable="false">Back</string>
+    <string name="edv_toggle_amounts" translatable="false">Show or hide amounts</string>
+    <string name="edv_earned_last_month" translatable="false">Earned last month: %1$s</string>
+    <string name="edv_add_receipt" translatable="false">Add receipt</string>
+    <string name="edv_pending" translatable="false">Pending: %1$s</string>
+    <string name="edv_in_pending" translatable="false">in pending</string>
+    <string name="edv_recent_receipts" translatable="false">Recently added receipts</string>
+    <string name="edv_no_receipts" translatable="false">No receipts yet</string>
+    <string name="edv_payment_history" translatable="false">Payment history</string>
+    <string name="edv_auto_add" translatable="false">Add receipts automatically</string>
+    <string name="edv_fiscal_id" translatable="false">Enter fiscal ID</string>
+    <string name="edv_hide" translatable="false">Hide</string>
+    <string name="edv_log_out" translatable="false">Log out</string>
+    <string name="edv_info_title" translatable="false">About VAT refund</string>
+    <string name="edv_info_text" translatable="false">Add your receipts to get part of the VAT back. Pending amounts are not yet added to your balance.</string>
+    <string name="edv_ok" translatable="false">OK</string>
+    <string name="edv_save" translatable="false">Save</string>
+    <string name="edv_cancel" translatable="false">Cancel</string>
+    <string name="edv_load_error" translatable="false">Failed to load VAT data</string>
+    <string name="loan_get_title" translatable="false">Get loan</string>
+    <string name="loan_cash" translatable="false">Cash loan</string>
+    <string name="loan_cash_sub" translatable="false">Up to 80 000 ₼, no commission, fully online</string>
+    <string name="loan_bol_ode" translatable="false">\"Böl-ödə\" limit</string>
+    <string name="loan_bol_ode_sub" translatable="false">Fully online for any purpose</string>
+    <string name="loan_description" translatable="false">A loan without certificates or guarantors, completely online.</string>
+    <string name="loan_rate">Interest rate</string>
+    <string name="loan_limit">Loan limit</string>
+    <string name="loan_period_months">Loan period, months (up to)</string>
+    <string name="loan_get">Get</string>
+    <string name="loan_confirmed_limit">Confirmed credit limit</string>
+    <string name="loan_amount">Loan amount</string>
+    <string name="loan_period">Loan period</string>
+    <string name="loan_months_short">%1$d mos.</string>
+    <string name="loan_annual_rate">Annual rate</string>
+    <string name="loan_monthly">Payment per month</string>
+    <string name="loan_fee">Origination fee</string>
+    <string name="loan_cashout_fee">Cash-out commission</string>
+    <string name="loan_insurance">Life insurance</string>
+    <string name="loan_you_get">Amount you will get</string>
+    <string name="loan_continue">Continue</string>
+    <string name="loan_success">Your loan has been added</string>
+    <string name="loan_done">Done</string>
+    <string name="add_number_title">Add number</string>
+    <string name="add_number_back">Back</string>
+    <string name="add_number_phone_label">Mobile number</string>
+    <string name="add_number_name_label">Your name</string>
+    <string name="add_number_terms">By clicking on the “Continue” button you agree to %1$s.</string>
+    <string name="add_number_terms_link">terms and conditions</string>
+    <string name="add_number_continue">Continue</string>
+    <string name="add_number_duplicate">This number has already been added</string>
+    <string name="add_card_title">Add new card</string>
+    <string name="add_card_close">Close</string>
+    <string name="add_card_order_free">Order for free</string>
+    <string name="add_card_tab_daily">For Daily</string>
+    <string name="add_card_tab_travel">For Travel</string>
+    <string name="add_card_tab_premium">Premium</string>
+    <string name="add_card_badge_free">Free</string>
+    <string name="add_card_limit">Up to %1$s ₼</string>
+    <string name="add_card_desc_star">No interest, totally online</string>
+    <string name="add_card_desc_cashback">2x VAT and bonuses from partners</string>
+    <string name="add_card_desc_travel">Favorable payments abroad</string>
+    <string name="add_card_desc_premium">Exclusive privileges and services</string>
+    <string name="add_card_salary">Activate salary or student card</string>
+    <string name="add_card_salary_sub">For new cards</string>
+    <string name="add_card_activate">Activate Birbank card</string>
+    <string name="add_card_activate_sub">For Birbank cards that you bought for 1 ₼</string>
+    <string name="add_card_link">Link a card</string>
+    <string name="add_card_link_sub">Add cards from any local banks, top up their balance more conveniently, and make payments and transfers.</string>
+    <string name="link_card_title">Link your card</string>
+    <string name="activate_birbank_card_title">Activate Birbank card</string>
+    <string name="activate_salary_card_title">Activate salary or student card</string>
+    <string name="link_card_details_hint">Enter your card details</string>
+    <string name="link_card_number">Card number</string>
+    <string name="link_card_expiry">MM/YY</string>
+    <string name="link_card_cvv">CVV/CVC</string>
+    <string name="link_card_continue">Continue</string>
+    <string name="link_card_scan">Scan card</string>
+    <string name="link_card_invalid_number">Invalid card number</string>
+    <string name="link_card_invalid_expiry">Invalid or expired date</string>
+    <string name="link_card_duplicate">This card has already been added</string>
 </resources>

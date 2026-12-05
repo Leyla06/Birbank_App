@@ -213,7 +213,7 @@ fun EcosystemSection(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = stringResource(R.string.benefits_all, partnersCount),
+                    text = stringResource(R.string.benefits_all),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
                     color = colors.brand

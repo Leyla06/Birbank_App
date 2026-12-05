@@ -4,16 +4,16 @@ import androidx.lifecycle.SavedStateHandle
 import com.example.birbank_app.core.UiState
 import com.example.birbank_app.core.dataOrNull
 import com.example.birbank_app.domain.model.Contact
+import com.example.birbank_app.domain.model.PhoneNumber.normalizePhone
 import com.example.birbank_app.domain.model.Recipient
 import com.example.birbank_app.domain.model.TransferType
-import com.example.birbank_app.domain.repository.ContactsRepository
+import com.example.birbank_app.domain.usecase.GetContactsUseCase
 import com.example.birbank_app.domain.usecase.ObserveRecipientsUseCase
 import com.example.birbank_app.presentation.base.BaseViewModel
 import com.example.birbank_app.presentation.navigation.Routes
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.first
 import javax.inject.Inject
-import com.example.birbank_app.domain.model.PhoneNumber.normalizePhone
 
 private const val CARD_LENGTH = 16
 private const val PHONE_MIN = 9
@@ -52,15 +52,12 @@ data class TransferRecipientUiState(
 class TransferRecipientViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val observeRecipients: ObserveRecipientsUseCase,
-    private val contactsRepository: ContactsRepository
+    private val getContacts: GetContactsUseCase
 ) : BaseViewModel<TransferRecipientUiState>(TransferRecipientUiState()) {
-
     private val phone: String = savedStateHandle.get<String>(Routes.ARG_PHONE).orEmpty()
-
     init {
         loadRecipients()
     }
-
     fun loadRecipients() {
         execute<List<Recipient>>(
             reduce = { copy(recipients = it) }
@@ -68,19 +65,17 @@ class TransferRecipientViewModel @Inject constructor(
             observeRecipients(phone).first()
         }
     }
-
     fun loadContacts() {
         val current = currentState.contacts
         if (current !is UiState.Idle && current !is UiState.Error) return
         execute<List<Contact>>(
             reduce = { copy(contacts = it) }
         ) {
-            contactsRepository.getContacts()
+            getContacts()
         }
     }
     fun onTypeSelected(type: TransferType) =
         updateState { it.copy(selectedType = type, input = "") }
-
     fun onInputChange(raw: String) = updateState { state ->
         val value = when (state.selectedType) {
             TransferType.TO_CARD -> raw.filter(Char::isDigit).take(CARD_LENGTH)
@@ -88,8 +83,6 @@ class TransferRecipientViewModel @Inject constructor(
         }
         state.copy(input = value)
     }
-
     fun onContactClick(contact: Contact) = updateState { it.copy(selectedContact = contact) }
-
     fun onSheetDismiss() = updateState { it.copy(selectedContact = null) }
 }

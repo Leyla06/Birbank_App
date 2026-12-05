@@ -16,6 +16,9 @@ import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -23,30 +26,66 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.birbank_app.core.UiState
 import com.example.birbank_app.core.dataOrNull
+import com.example.birbank_app.domain.model.refundedTotal
+import com.example.birbank_app.presentation.screen.cards.AddCardSheet
+import com.example.birbank_app.presentation.screen.cards.LinkCardMode
+import com.example.birbank_app.presentation.screen.loan.LoanSheet
 import com.example.birbank_app.presentation.theme.BirTheme
+import com.example.birbank_app.presentation.utils.formatMoney
 
 @Composable
 fun HomeRoute(
+    onLinkCardClick: (LinkCardMode) -> Unit = {},
     onProfileClick: () -> Unit = {},
     onAddProductClick: () -> Unit = {},
+    onEdvClick: () -> Unit = {},
     onOrderCardClick: () -> Unit = {},
     onServiceClick: (HomeService) -> Unit = {},
     onCardClick: (cardId: String) -> Unit = {},
     onLoanClick: (loanId: String) -> Unit = {},
+    onAddMobileNumberClick: () -> Unit = {},
+    onCashLoanClick: () -> Unit = {},
     onQuickActionClick: (HomeQuickAction) -> Unit = {},
     viewModel: HomeViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    var showLoanSheet by rememberSaveable { mutableStateOf(false) }
+    var showAddCardSheet by rememberSaveable { mutableStateOf(false) }
     HomeScreen(
         state = state,
         onProfileClick = onProfileClick,
-        onAddProductClick = onAddProductClick,
-        onOrderCardClick = onOrderCardClick,
+        onAddProductClick = { showAddCardSheet = true },
+        onEdvClick = onEdvClick,
+        onOrderCardClick = { showAddCardSheet = true },
         onCardClick = onCardClick,
         onLoanClick = onLoanClick,
-        onServiceClick = onServiceClick,
+        onAddMobileNumberClick = onAddMobileNumberClick,
+        onServiceClick = { service ->
+            if (service == HomeService.GET_MONEY) showLoanSheet = true
+            else if (service == HomeService.ORDER_CARD) showAddCardSheet = true
+            else onServiceClick(service)
+        },
+        onAddLoanClick = { showLoanSheet = true },
         onQuickActionClick = onQuickActionClick
     )
+    if (showLoanSheet) {
+        LoanSheet(
+            onDismiss = { showLoanSheet = false },
+            onGetClick = {
+                showLoanSheet = false
+                onCashLoanClick()
+            }
+        )
+    }
+    if (showAddCardSheet) {
+        AddCardSheet(
+            onDismiss = { showAddCardSheet = false },
+            onSelect = { mode ->
+                showAddCardSheet = false
+                onLinkCardClick(mode)
+            }
+        )
+    }
 }
 
 @Composable
@@ -54,10 +93,13 @@ fun HomeScreen(
     state: HomeUiState,
     onProfileClick: () -> Unit = {},
     onAddProductClick: () -> Unit = {},
+    onEdvClick: () -> Unit = {},
     onOrderCardClick: () -> Unit = {},
     onCardClick: (cardId: String) -> Unit = {},
     onLoanClick: (loanId: String) -> Unit = {},
+    onAddMobileNumberClick: () -> Unit = {},
     onServiceClick: (HomeService) -> Unit = {},
+    onAddLoanClick: () -> Unit = {},
     onQuickActionClick: (HomeQuickAction) -> Unit = {}
 ) {
     val colors = BirTheme.colors
@@ -85,7 +127,16 @@ fun HomeScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    EdvChip(onClick = {})
+                    val edv = state.edv.dataOrNull
+                    val receipts = state.edvReceipts.dataOrNull
+                    EdvChip(
+                        text = when {
+                            edv == null || !edv.isJoined || receipts == null -> null
+                            edv.isHiddenOnHome -> "••••"
+                            else -> receipts.refundedTotal().formatMoney()
+                        },
+                        onClick = onEdvClick
+                    )
                     CashbackChip(onClick = {})
                 }
             }
@@ -113,11 +164,18 @@ fun HomeScreen(
             fullWidthItem("savings", topPadding = 12.dp) { SavingsSection() }
             if (loans.isNotEmpty()) {
                 fullWidthItem("loans", topPadding = 12.dp) {
-                    LoansSection(loans = loans, onLoanClick = onLoanClick)
+                    LoansSection(
+                        loans = loans,
+                        onLoanClick = onLoanClick,
+                        onAddNewLoanClick = onAddLoanClick
+                    )
                 }
             }
             fullWidthItem("mobile_numbers", topPadding = 12.dp) {
-                MobileNumbersSection(numbers = mobileNumbers)
+                MobileNumbersSection(
+                    numbers = mobileNumbers,
+                    onAddNumberClick = onAddMobileNumberClick
+                )
             }
             fullWidthItem("products_services", topPadding = 12.dp) {
                 ProductsServicesSection(onServiceClick = onServiceClick)

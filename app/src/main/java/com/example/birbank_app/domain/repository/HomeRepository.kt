@@ -10,4 +10,5 @@ interface HomeRepository {
     fun observeLoans(phoneNumber: String): Flow<List<Loan>>
     fun observeMobileNumbers(phoneNumber: String): Flow<List<MobileNumber>>
     suspend fun getMarketProducts(): List<MarketProduct>
+    suspend fun addMobileNumber(phoneNumber: String, number: String, name: String)
 }

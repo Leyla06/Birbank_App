@@ -8,4 +8,5 @@ internal object FirestoreCollections {
     const val MARKET_PRODUCTS = "market_products"
     const val TRANSFERS = "transfers"
     const val TRANSACTIONS = "transaction"
+    const val EDV_RECEIPTS = "edv_receipts"
 }

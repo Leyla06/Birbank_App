@@ -12,6 +12,8 @@ import com.example.birbank_app.domain.model.PopularPartner
 import com.example.birbank_app.domain.model.PremiumBrand
 import com.example.birbank_app.domain.model.PremiumOffer
 import com.example.birbank_app.domain.model.SpecialOffer
+import com.example.birbank_app.data.remote.dto.PartnerDto
+import com.example.birbank_app.domain.model.Partner
 
 fun BenefitBannerDto.toDomain() = BenefitBanner(
     id = id,
@@ -53,4 +55,14 @@ fun PopularPartnerDto.toDomain() = PopularPartner(
     id = id,
     name = name,
     logoUrl = logoUrl
+)
+
+fun PartnerDto.toDomain() = Partner(
+    id = id,
+    name = name,
+    logoUrl = logoUrl,
+    categories = categories.mapNotNull { raw -> BenefitCategoryIcon.entries.firstOrNull { it.name == raw } },
+    cashbackText = cashbackText?.takeIf { it.isNotBlank() },
+    installmentMonths = installmentMonths,
+    hasBarcode = hasBarcode
 )

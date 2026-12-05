@@ -227,7 +227,8 @@ fun ExchangeMoneyRow(onClick: () -> Unit) {
 @Composable
 fun OrderProductsSection(
     selectedTab: BankProductType,
-    onTabSelected: (BankProductType) -> Unit
+    onTabSelected: (BankProductType) -> Unit,
+    onProductClick: (BankProductType) -> Unit
 ) {
     val colors = BirTheme.colors
     val tabs = productTabs
@@ -246,7 +247,6 @@ fun OrderProductsSection(
     Column(modifier = Modifier.fillMaxWidth()) {
         MoreSectionTitle(R.string.more_order_products)
         Spacer(modifier = Modifier.height(12.dp))
-
         LazyRow(
             state = tabsState,
             contentPadding = PaddingValues(horizontal = ScreenPadding),
@@ -268,7 +268,6 @@ fun OrderProductsSection(
             }
         }
         Spacer(modifier = Modifier.height(12.dp))
-
         HorizontalPager(
             state = pagerState,
             contentPadding = PaddingValues(start = ScreenPadding, end = 40.dp),
@@ -276,18 +275,22 @@ fun OrderProductsSection(
             key = { tabs[it].type.name },
             modifier = Modifier.fillMaxWidth()
         ) { page ->
-            ProductCard(tab = tabs[page])
+            ProductCard(tab = tabs[page], onClick = { onProductClick(tabs[page].type) })
         }
     }
 }
 
 @Composable
-private fun ProductCard(tab: ProductTabUi) {
+private fun ProductCard(
+    tab: ProductTabUi,
+    onClick: () -> Unit
+) {
     val colors = BirTheme.colors
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .height(172.dp),
+            .height(172.dp)
+            .clickable(onClick = onClick),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = colors.surface),
         border = BorderStroke(1.dp, colors.outline.copy(alpha = 0.3f))

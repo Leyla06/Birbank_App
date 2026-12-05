@@ -5,5 +5,6 @@ import com.google.firebase.firestore.DocumentId
 data class MobileNumberDto(
     @DocumentId val id: String = "",
     val number: String = "",
-    val operator: String = ""
+    val operator: String = "",
+    val name: String = ""
 )

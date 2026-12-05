@@ -35,15 +35,15 @@ import com.example.birbank_app.R
 @Composable
 fun LoansSection(
     loans: List<Loan>,
-    onLoanClick: (loanId: String) -> Unit = {}
+    onLoanClick: (loanId: String) -> Unit = {},
+    onAddNewLoanClick: () -> Unit = {}
 ) {
     val colors = BirTheme.colors
     Column(modifier = Modifier.fillMaxWidth()) {
-        Text(
-            text = stringResource(R.string.home_loans),
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Bold,
-            color = colors.textPrimary
+        HomeSectionHeader(
+            title = R.string.home_loans,
+            onAddClick = onAddNewLoanClick,
+            addDescription = stringResource(R.string.loan_get_title)
         )
         Spacer(modifier = Modifier.height(8.dp))
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

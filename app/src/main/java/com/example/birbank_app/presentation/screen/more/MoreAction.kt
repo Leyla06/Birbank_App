@@ -10,5 +10,7 @@ enum class MoreAction {
     POWERS_OF_ATTORNEY,
     INSURANCE,
     NINJA,
-    SETTINGS
+    SETTINGS,
+    CASH_LOAN,
+    CARD_ORDER
 }

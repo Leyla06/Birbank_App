@@ -94,36 +94,6 @@ fun CardsSection(
 }
 
 @Composable
-private fun RectangularCardBadge(
-    last4: String,
-    accentColor: Color
-) {
-    Box(
-        modifier = Modifier
-            .size(width = 68.dp, height = 44.dp)
-            .clip(RoundedCornerShape(6.dp))
-            .background(
-                Brush.linearGradient(
-                    colors = listOf(
-                        Color(0xFF232326),
-                        accentColor.copy(alpha = 0.85f)
-                    )
-                )
-            )
-            .padding(horizontal = 8.dp, vertical = 6.dp),
-        contentAlignment = Alignment.BottomStart
-    ) {
-        Text(
-            text = "•$last4",
-            color = Color.White,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.5.sp
-        )
-    }
-}
-
-@Composable
 fun MoneyText(amount: Double, currency: String, modifier: Modifier = Modifier) {
     val symbol = if (currency.equals("AZN", ignoreCase = true)) "₼" else currency
     val totalMinor = Math.round(amount * 100)

@@ -18,14 +18,21 @@ import com.example.birbank_app.presentation.screen.auth.pin.PinLoginRoute
 import com.example.birbank_app.presentation.screen.benefits.BenefitsRoute
 import com.example.birbank_app.presentation.screen.cards.CardAction
 import com.example.birbank_app.presentation.screen.cards.CardDetailsRoute
+import com.example.birbank_app.presentation.screen.cards.LinkCardRoute
 import com.example.birbank_app.presentation.screen.currency.CurrencyRatesRoute
+import com.example.birbank_app.presentation.screen.edv.EdvHistoryRoute
+import com.example.birbank_app.presentation.screen.edv.EdvRoute
 import com.example.birbank_app.presentation.screen.history.HistoryRoute
 import com.example.birbank_app.presentation.screen.home.HomeQuickAction
 import com.example.birbank_app.presentation.screen.home.HomeRoute
 import com.example.birbank_app.presentation.screen.home.HomeService
+import com.example.birbank_app.presentation.screen.loan.CashLoanRoute
+import com.example.birbank_app.presentation.screen.loan.LoanSuccessScreen
 import com.example.birbank_app.presentation.screen.mobile.MobilePaymentRoute
+import com.example.birbank_app.presentation.screen.mobilenumbers.AddMobileNumberRoute
 import com.example.birbank_app.presentation.screen.more.MoreAction
 import com.example.birbank_app.presentation.screen.more.MoreRoute
+import com.example.birbank_app.presentation.screen.partners.PartnersRoute
 import com.example.birbank_app.presentation.screen.payments.PaymentsAction
 import com.example.birbank_app.presentation.screen.payments.PaymentsCategoryType
 import com.example.birbank_app.presentation.screen.payments.PaymentsRoute
@@ -46,6 +53,10 @@ import com.example.birbank_app.presentation.screen.transfers.TransferRecipientRo
 import com.example.birbank_app.presentation.screen.transfers.TransferSuccessRoute
 
 private val phoneArgs = listOf(navArgument(Routes.ARG_PHONE) { type = NavType.StringType })
+val linkCardArgs = listOf(
+    navArgument(Routes.ARG_PHONE) { type = NavType.StringType },
+    navArgument(Routes.ARG_CARD_MODE) { type = NavType.StringType }
+)
 private val transferAmountArgs = phoneArgs + listOf(
     navArgument(Routes.ARG_TARGET) { type = NavType.StringType },
     navArgument(Routes.ARG_TYPE) { type = NavType.StringType }
@@ -121,11 +132,16 @@ fun NavGraph(
         composable(Routes.HOME, arguments = phoneArgs) { entry ->
             val phone = entry.phone()
             HomeRoute(
+                onLinkCardClick = { mode ->
+                    navController.navigate(Routes.linkCard(phone, mode.name))
+                },
                 onProfileClick = {
                     navController.navigate(Routes.profile(phone)) { launchSingleTop = true }
                 },
+                onEdvClick = {
+                    navController.navigate(Routes.edv(phone)) { launchSingleTop = true }
+                },
                 onAddProductClick = { },
-                onOrderCardClick = { },
                 onCardClick = { cardId -> navController.navigate(Routes.cardDetails(phone, cardId)) },
                 onServiceClick = { service ->
                     when (service) {
@@ -135,6 +151,8 @@ fun NavGraph(
                         else -> Unit
                     }
                 },
+                onAddMobileNumberClick = { navController.navigate(Routes.addMobileNumber(phone)) },
+                onCashLoanClick = { navController.navigate(Routes.cashLoan(phone)) },
                 onQuickActionClick = { action ->
                     when (action) {
                         HomeQuickAction.TRANSFERS -> navController.navigate(Routes.transferRecipient(phone))
@@ -142,6 +160,13 @@ fun NavGraph(
                         HomeQuickAction.HISTORY -> navController.navigate(Routes.history(phone))
                     }
                 }
+            )
+        }
+
+        composable(Routes.ADD_MOBILE_NUMBER, arguments = phoneArgs) {
+            AddMobileNumberRoute(
+                onBackClick = { navController.popBackStack() },
+                onAdded = { navController.popBackStack() }
             )
         }
 
@@ -229,8 +254,14 @@ fun NavGraph(
                         MoreAction.SETTINGS -> {
                             navController.navigate(Routes.moreSettings(phone))
                         }
+                        MoreAction.CASH_LOAN -> {
+                            navController.navigate(Routes.cashLoan(phone))
+                        }
                         else -> Unit
                     }
+                },
+                onLinkCardClick = { mode ->
+                    navController.navigate(Routes.linkCard(phone, mode.name))
                 }
             )
         }
@@ -281,17 +312,43 @@ fun NavGraph(
                 }
             )
         }
+        composable(Routes.LINK_CARD, arguments = linkCardArgs) { entry ->
+            val phone = entry.phone()
+            LinkCardRoute(
+                onBackClick = { navController.popBackStack() },
+                onCardAdded = {
+                    if (!navController.popBackStack(Routes.HOME, inclusive = false)) {
+                        navController.navigateAndClear(Routes.home(phone))
+                    }
+                }
+            )
+        }
         composable(Routes.HISTORY, arguments = phoneArgs) {
             HistoryRoute(onBackClick = { navController.popBackStack() })
         }
-        composable(Routes.BENEFITS, arguments = phoneArgs) {
+        composable(Routes.BENEFITS, arguments = phoneArgs) { entry ->
+            val phone = entry.phone()
             BenefitsRoute(
                 onBannerClick = { },
-                onSeeAllClick = { },
-                onCategoryClick = { },
+                onSeeAllClick = { navController.navigate(Routes.partners(phone)) },
+                onCategoryClick = { category ->
+                    navController.navigate(Routes.partners(phone, category.icon.name))
+                },
                 onPartnerClick = { },
                 onPremiumClick = { }
             )
+        }
+        composable(
+            route = Routes.PARTNERS,
+            arguments = listOf(
+                navArgument(Routes.ARG_PHONE) { type = NavType.StringType },
+                navArgument(Routes.ARG_CATEGORY) {
+                    type = NavType.StringType
+                    defaultValue = ""
+                }
+            )
+        ) {
+            PartnersRoute(onBackClick = { navController.popBackStack() })
         }
         composable(
             route = Routes.PROFILE,
@@ -357,6 +414,34 @@ fun NavGraph(
                         Routes.transferAmount(phone, targetPhone, TransferType.BY_PHONE.name)
                     )
                 }
+            )
+        }
+        composable(Routes.EDV, arguments = phoneArgs) { entry ->
+            val phone = entry.phone()
+            EdvRoute(
+                onBackClick = { navController.popBackStack() },
+                onTransfersClick = { navController.navigate(Routes.transferRecipient(phone)) },
+                onPaymentsClick = { navController.navigate(Routes.payments(phone)) },
+                onAddReceiptClick = { navController.navigate(Routes.qrPay(phone)) },
+                onHistoryClick = { navController.navigate(Routes.edvHistory(phone)) }
+            )
+        }
+        composable(Routes.EDV_HISTORY, arguments = phoneArgs) {
+            EdvHistoryRoute(onBackClick = { navController.popBackStack() })
+        }
+        composable(Routes.CASH_LOAN, arguments = phoneArgs) {
+            CashLoanRoute(
+                onBackClick = { navController.popBackStack() },
+                onSuccess = {
+                    navController.navigate(Routes.LOAN_SUCCESS) {
+                        popUpTo(Routes.CASH_LOAN) { inclusive = true }
+                    }
+                }
+            )
+        }
+        composable(Routes.LOAN_SUCCESS) {
+            LoanSuccessScreen(
+                onDoneClick = { navController.popBackStack(Routes.HOME, inclusive = false) }
             )
         }
     }

@@ -50,4 +50,35 @@ class CardRemoteDataSource @Inject constructor(
             .document(cardId)
             .update("isBlocked", isBlocked)
     }
+    suspend fun addCard(
+        phoneNumber: String,
+        name: String,
+        maskedNumber: String,
+        expiry: String
+    ): Boolean {
+        val cards = cardsRef(phoneNumber)
+        val alreadyExists = !cards.whereEqualTo("maskedNumber", maskedNumber)
+            .limit(1).get().await().isEmpty
+        if (alreadyExists) return false
+        val cardRef = cards.document()
+        firestore.batch()
+            .set(
+                cardRef,
+                mapOf(
+                    "name" to name,
+                    "maskedNumber" to maskedNumber,
+                    "balance" to 0.0,
+                    "currency" to "AZN",
+                    "design" to "CASHBACK",
+                    "receiveTransfersEnabled" to true
+                )
+            )
+            .set(
+                cardRef.collection("secure").document("details"),
+                mapOf("number" to maskedNumber, "expiry" to expiry, "cvv" to "")
+            )
+            .commit()
+            .await()
+        return true
+    }
 }

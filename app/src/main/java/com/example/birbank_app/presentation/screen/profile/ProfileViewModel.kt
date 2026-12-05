@@ -4,8 +4,8 @@ import androidx.lifecycle.SavedStateHandle
 import com.example.birbank_app.R
 import com.example.birbank_app.core.UiState
 import com.example.birbank_app.domain.model.UserProfile
-import com.example.birbank_app.domain.repository.SessionRepository
-import com.example.birbank_app.domain.repository.UserRepository
+import com.example.birbank_app.domain.usecase.ObserveProfileUseCase
+import com.example.birbank_app.domain.usecase.SignOutUseCase
 import com.example.birbank_app.presentation.base.BaseViewModel
 import com.example.birbank_app.presentation.navigation.Routes
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -22,13 +22,12 @@ data class ProfileUiState(
 @HiltViewModel
 class ProfileViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
-    userRepository: UserRepository,
-    private val sessionRepository: SessionRepository
+    observeProfile: ObserveProfileUseCase,
+    private val signOut: SignOutUseCase
 ) : BaseViewModel<ProfileUiState>(ProfileUiState()) {
-
     init {
         val phone = savedStateHandle.get<String>(Routes.ARG_PHONE).orEmpty()
-        userRepository.observeProfile(phone)
+        observeProfile(phone)
             .collectUiState(R.string.profile_load_error) { copy(profile = it) }
     }
     fun onSignOutClick() {
@@ -50,7 +49,7 @@ class ProfileViewModel @Inject constructor(
                 }
             }
         ) {
-            sessionRepository.signOut()
+            signOut()
             updateState { it.copy(isSignedOut = true) }
         }
     }

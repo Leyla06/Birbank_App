@@ -1,6 +1,5 @@
 package com.example.birbank_app.presentation.screen.cards
 
-import androidx.compose.animation.core.copy
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.example.birbank_app.R
@@ -8,8 +7,12 @@ import com.example.birbank_app.core.UiState
 import com.example.birbank_app.core.dataOrNull
 import com.example.birbank_app.domain.model.BankCard
 import com.example.birbank_app.domain.model.CardDetails
-import com.example.birbank_app.domain.repository.CardRepository
-import com.example.birbank_app.domain.repository.TransactionRepository
+import com.example.birbank_app.domain.usecase.GetCardDetailsUseCase
+import com.example.birbank_app.domain.usecase.ObserveCardByIdUseCase
+import com.example.birbank_app.domain.usecase.ObserveCardTransactionsUseCase
+import com.example.birbank_app.domain.usecase.RenameCardUseCase
+import com.example.birbank_app.domain.usecase.SetCardBlockedUseCase
+import com.example.birbank_app.domain.usecase.SetReceiveTransfersUseCase
 import com.example.birbank_app.presentation.base.BaseViewModel
 import com.example.birbank_app.presentation.components.TransactionMonthUi
 import com.example.birbank_app.presentation.components.toMonthsUi
@@ -18,7 +21,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -38,18 +40,22 @@ data class CardDetailsUiState(
 @HiltViewModel
 class CardDetailsViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
-    private val cardRepository: CardRepository,
-    private val transactionRepository: TransactionRepository
+    observeCard: ObserveCardByIdUseCase,
+    observeCardTransactions: ObserveCardTransactionsUseCase,
+    private val getCardDetails: GetCardDetailsUseCase,
+    private val renameCard: RenameCardUseCase,
+    private val setReceiveTransfers: SetReceiveTransfersUseCase,
+    private val setCardBlocked: SetCardBlockedUseCase
 ) : BaseViewModel<CardDetailsUiState>(CardDetailsUiState()) {
     private val phoneNumber: String = savedStateHandle.get<String>(Routes.ARG_PHONE).orEmpty()
     private val cardId: String = savedStateHandle.get<String>(Routes.ARG_CARD_ID).orEmpty()
     private var detailsJob: Job? = null
     private var cvvJob: Job? = null
     init {
-        cardRepository.observeCard(phoneNumber, cardId)
+        observeCard(phoneNumber, cardId)
             .map { card -> card ?: throw NoSuchElementException("Card not found") }
             .collectUiState(R.string.card_load_error) { copy(card = it) }
-        transactionRepository.observeCardTransactions(phoneNumber, cardId)
+        observeCardTransactions(phoneNumber, cardId)
             .map { it.toMonthsUi() }
             .collectUiState(R.string.history_load_error) { copy(transactions = it) }
     }
@@ -81,12 +87,12 @@ class CardDetailsViewModel @Inject constructor(
         updateState { it.copy(showRenameDialog = false) }
         if (trimmed.isEmpty() || trimmed == current) return
         launchSafe(onError = { showError(R.string.update_error) }) {
-            cardRepository.renameCard(phoneNumber, cardId, trimmed)
+            renameCard(phoneNumber, cardId, trimmed)
         }
     }
     fun onReceiveTransfersChange(enabled: Boolean) {
         launchSafe(onError = { showError(R.string.update_error) }) {
-            cardRepository.setReceiveTransfers(phoneNumber, cardId, enabled)
+            setReceiveTransfers(phoneNumber, cardId, enabled)
         }
     }
     fun onActionConsumed() {
@@ -95,7 +101,7 @@ class CardDetailsViewModel @Inject constructor(
     private fun loadDetails() {
         if (detailsJob?.isActive == true) return
         detailsJob = launchSafe(onError = { showError(R.string.details_load_error) }) {
-            val details = cardRepository.getCardDetails(phoneNumber, cardId)
+            val details = getCardDetails(phoneNumber, cardId)
             updateState { it.copy(details = details) }
         }
     }
@@ -123,7 +129,7 @@ class CardDetailsViewModel @Inject constructor(
                 showError(R.string.update_error)
             }
         ) {
-            cardRepository.setCardBlocked(phoneNumber, cardId, newBlockStatus)
+            setCardBlocked(phoneNumber, cardId, newBlockStatus)
             updateState {
                 it.copy(
                     showBlockSheet = false,

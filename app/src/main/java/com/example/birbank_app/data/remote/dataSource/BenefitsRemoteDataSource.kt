@@ -2,6 +2,7 @@ package com.example.birbank_app.data.remote.dataSource
 
 import com.example.birbank_app.data.remote.dto.BenefitBannerDto
 import com.example.birbank_app.data.remote.dto.BenefitCategoryDto
+import com.example.birbank_app.data.remote.dto.PartnerDto
 import com.example.birbank_app.data.remote.dto.PopularPartnerDto
 import com.example.birbank_app.data.remote.dto.PremiumOfferDto
 import com.example.birbank_app.data.remote.dto.SpecialOfferDto
@@ -24,6 +25,7 @@ class BenefitsRemoteDataSource @Inject constructor(
     fun observePremiumOffers(): Flow<List<PremiumOfferDto>> = observeOrdered("benefit_premium")
 
     fun observePopularPartners(): Flow<List<PopularPartnerDto>> = observeOrdered("benefit_popular")
+    fun observePartners(): Flow<List<PartnerDto>> = observeOrdered("benefit_partners")
 
     private inline fun <reified T : Any> observeOrdered(
         collection: String,
