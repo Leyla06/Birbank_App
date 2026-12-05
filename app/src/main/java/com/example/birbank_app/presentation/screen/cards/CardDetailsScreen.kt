@@ -65,7 +65,6 @@ fun CardDetailsRoute(
             }
         }
     }
-    Log.d("CardStatus", "Kart bloklanıb: ${currentCard?.isBlocked}")
     CardDetailsScreen(
         state = state,
         onBackClick = onBackClick,

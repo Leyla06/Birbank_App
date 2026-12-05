@@ -1,4 +1,4 @@
-package com.example.birbank_app.data.remote
+package com.example.birbank_app.data.seed
 
 
 import com.google.firebase.firestore.FirebaseFirestore

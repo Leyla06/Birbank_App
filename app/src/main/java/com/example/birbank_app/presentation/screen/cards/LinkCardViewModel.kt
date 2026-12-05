@@ -4,7 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import com.example.birbank_app.R
 import com.example.birbank_app.core.UiState
 import com.example.birbank_app.core.isLoading
-import com.example.birbank_app.domain.model.CardValidator
+import com.example.birbank_app.domain.validation.CardValidator
 import com.example.birbank_app.domain.model.DuplicateCardException
 import com.example.birbank_app.domain.model.NewCard
 import com.example.birbank_app.domain.repository.CardRepository

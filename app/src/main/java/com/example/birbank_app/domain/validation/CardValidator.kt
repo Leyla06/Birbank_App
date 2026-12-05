@@ -1,4 +1,4 @@
-package com.example.birbank_app.domain.model
+package com.example.birbank_app.domain.validation
 
 import java.time.YearMonth
 

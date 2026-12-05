@@ -1,4 +1,7 @@
-package com.example.birbank_app.domain.model
+package com.example.birbank_app.domain.validation
+
+import com.example.birbank_app.domain.model.BankCard
+import com.example.birbank_app.domain.model.TransferCurrency
 
 data class TransferValidation(
     val currencyMismatch: Boolean = false,

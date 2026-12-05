@@ -13,7 +13,7 @@ import com.example.birbank_app.domain.model.Transfer
 import com.example.birbank_app.domain.model.TransferCurrency
 import com.example.birbank_app.domain.model.TransferPurpose
 import com.example.birbank_app.domain.model.TransferType
-import com.example.birbank_app.domain.model.TransferValidation
+import com.example.birbank_app.domain.validation.TransferValidation
 import com.example.birbank_app.domain.usecase.CreateTransferUseCase
 import com.example.birbank_app.domain.usecase.ObserveCardsUseCase
 import com.example.birbank_app.presentation.base.BaseViewModel
