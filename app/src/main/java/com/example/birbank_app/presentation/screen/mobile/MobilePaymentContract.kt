@@ -1,5 +1,6 @@
 package com.example.birbank_app.presentation.screen.mobile
 
+import com.example.birbank_app.core.DemoConfig
 import com.example.birbank_app.core.UiState
 import com.example.birbank_app.domain.model.Contact
 import com.example.birbank_app.domain.model.MobileLastPayment
@@ -23,7 +24,7 @@ data class MobilePaymentUiState(
     val catalogState: UiState<MobilePaymentCatalog> = UiState.Loading
 ) {
     val myNumber: String
-        get() = (catalogState as? UiState.Success)?.data?.myNumber ?: "+994559301593"
+        get() = (catalogState as? UiState.Success)?.data?.myNumber ?: DemoConfig.MY_NUMBER
     val filteredLastPayments: List<MobileLastPayment>
         get() {
             val list = (catalogState as? UiState.Success)?.data?.lastPayments.orEmpty()

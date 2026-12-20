@@ -84,9 +84,9 @@
     <string name="svc_esim">Купить eSIM</string>
     <string name="svc_documents">Заказать документ</string>
     <string name="svc_branches">Филиалы и банкоматы</string>
-    <string name="home_savings_title">Накопления</string>
-    <string name="home_savings_income">Доход до 10,5%</string>
-    <string name="home_savings_desc">Храните деньги на накопительном счёте и получайте доход</string>
+    <string name="home_savings_title">Сбережения</string>
+    <string name="home_savings_income">Download Birbank Invest</string>
+    <string name="home_savings_desc">Explore local and global shares with ease</string>
     <string name="home_loan_remaining">Остаток долга</string>
     <string name="home_loan_next_payment">Следующий платёж: %1$s</string>
     <string name="home_mobile_numbers">Мобильные номера</string>
@@ -103,7 +103,7 @@
     <string name="more_services">Услуги</string>
     <string name="more_tab_loans">Кредиты</string>
     <string name="more_tab_cards">Карты</string>
-    <string name="more_tab_savings">Накопления</string>
+    <string name="more_tab_savings">Сбережения</string>
     <string name="more_tab_mobile">Мобильные счета</string>
     <string name="more_tab_insurance">Страхование</string>
     <string name="more_tab_accounts">Счета</string>
@@ -456,4 +456,5 @@
     <string name="link_card_invalid_number">Неверный номер карты</string>
     <string name="link_card_invalid_expiry">Неверный или истёкший срок</string>
     <string name="link_card_duplicate">Эта карта уже добавлена</string>
+    <string name="transfer_country_and_bank">Страна и банк</string>
 </resources>

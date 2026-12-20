@@ -85,8 +85,8 @@
     <string name="svc_documents">Order a document</string>
     <string name="svc_branches">Branches and ATMs</string>
     <string name="home_savings_title">Savings</string>
-    <string name="home_savings_income">Up to 10.5% income</string>
-    <string name="home_savings_desc">Keep your money in a savings account and earn income</string>
+    <string name="home_savings_income">Download Birbank Invest</string>
+    <string name="home_savings_desc">Explore local and global shares with ease.</string>
     <string name="home_loan_remaining">Remaining debt</string>
     <string name="home_loan_next_payment">Next payment: %1$s</string>
     <string name="home_mobile_numbers">Mobile numbers</string>
@@ -171,7 +171,7 @@
     <string name="pay_cat_internet">Internet</string>
     <string name="pay_cat_tv">Television</string>
     <string name="pay_cat_telephone">Telephone</string>
-    <string name="pay_cat_credit">Loan</string>
+    <string name="pay_cat_credit">Credit</string>
     <string name="pay_cat_parking">Parking</string>
     <string name="pay_cat_transport">Transport</string>
     <string name="pay_cat_government">Government</string>
@@ -456,4 +456,5 @@
     <string name="link_card_invalid_number">Invalid card number</string>
     <string name="link_card_invalid_expiry">Invalid or expired date</string>
     <string name="link_card_duplicate">This card has already been added</string>
+    <string name="transfer_country_and_bank">Country and bank</string>
 </resources>

@@ -36,6 +36,7 @@ import com.example.birbank_app.domain.model.MobileNumber
 import com.example.birbank_app.presentation.theme.BirTheme
 import com.example.birbank_app.presentation.utils.formatPhone
 
+
 @Composable
 fun MobileNumbersSection(
     numbers: List<MobileNumber>,
@@ -44,52 +45,35 @@ fun MobileNumbersSection(
 ) {
     val colors = BirTheme.colors
     Column(modifier = Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
+        HomeSectionHeader(
+            title = R.string.home_mobile_numbers,
+            onAddClick = onAddNumberClick,
+            addDescription = stringResource(R.string.home_add_number)
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        if (numbers.isEmpty()) {
             Text(
-                text = stringResource(R.string.home_mobile_numbers),
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Bold,
-                color = colors.textPrimary
+                text = stringResource(R.string.home_add_number),
+                color = colors.brand,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Medium,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(onClick = onAddNumberClick)
+                    .padding(vertical = 16.dp)
             )
-            IconButton(onClick = onAddNumberClick) {
-                Icon(
-                    imageVector = Icons.Default.Add,
-                    contentDescription = stringResource(R.string.home_add_number),
-                    tint = colors.brand
-                )
-            }
-        }
-        Spacer(modifier = Modifier.height(4.dp))
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(containerColor = colors.surface)
-        ) {
-            if (numbers.isEmpty()) {
-                Text(
-                    text = stringResource(R.string.home_add_number),
-                    color = colors.brand,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Medium,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable(onClick = onAddNumberClick)
-                        .padding(20.dp)
-                )
-            } else {
-                Column {
-                    numbers.forEachIndexed { index, item ->
-                        NumberRow(item = item, onClick = { onNumberClick(item) })
-                        if (index != numbers.lastIndex) {
-                            HorizontalDivider(
-                                modifier = Modifier.padding(start = 68.dp),
-                                color = colors.outline.copy(alpha = 0.4f)
-                            )
-                        }
+        } else {
+            Column {
+                numbers.forEachIndexed { index, item ->
+                    NumberRow(
+                        item = item,
+                        onClick = { onNumberClick(item) }
+                    )
+                    if (index != numbers.lastIndex) {
+                        HorizontalDivider(
+                            modifier = Modifier.padding(start = 52.dp),
+                            color = colors.outline.copy(alpha = 0.4f)
+                        )
                     }
                 }
             }
@@ -98,30 +82,26 @@ fun MobileNumbersSection(
 }
 
 @Composable
-private fun NumberRow(item: MobileNumber, onClick: () -> Unit) {
+private fun NumberRow(
+    item: MobileNumber,
+    onClick: () -> Unit
+) {
     val colors = BirTheme.colors
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(horizontal = 4.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(
-            modifier = Modifier
-                .size(40.dp)
-                .clip(CircleShape)
-                .background(colors.chip),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = Icons.Default.Phone,
-                contentDescription = null,
-                tint = colors.brand,
-                modifier = Modifier.size(20.dp)
-            )
-        }
-        Spacer(modifier = Modifier.width(12.dp))
+        Icon(
+            imageVector = Icons.Default.Phone,
+            contentDescription = null,
+            tint = colors.brand,
+            modifier = Modifier.size(24.dp)
+        )
+        Spacer(modifier = Modifier.width(16.dp))
         Column {
             Text(
                 text = formatPhone(item.number),
@@ -133,7 +113,11 @@ private fun NumberRow(item: MobileNumber, onClick: () -> Unit) {
                 .filter { it.isNotBlank() }
                 .joinToString(" • ")
             if (subtitle.isNotEmpty()) {
-                Text(text = subtitle, fontSize = 13.sp, color = colors.textSecondary)
+                Text(
+                    text = subtitle,
+                    fontSize = 13.sp,
+                    color = colors.textSecondary
+                )
             }
         }
     }

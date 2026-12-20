@@ -16,7 +16,7 @@ fun Transfer.toFirestoreMap(): Map<String, Any> = hashMapOf(
 )
 fun Transfer.toHistoryMap(): Map<String, Any> = hashMapOf(
     "title" to recipient,
-    "category" to "OTHER",
+    "category" to "TRANSFER",
     "type" to "EXPENSE",
     "amount" to amountMinor / 100.0,
     "currency" to currency.name,

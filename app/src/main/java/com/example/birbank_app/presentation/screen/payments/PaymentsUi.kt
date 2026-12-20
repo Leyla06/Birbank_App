@@ -29,7 +29,7 @@ data class TransferTypeUi(
     val type: TransferType,
     @StringRes val label: Int,
     @StringRes val placeholder: Int,
-    val icon: ImageVector
+    val icon: Any
 )
 
 fun TransferType.toUi(): TransferTypeUi = when (this) {
@@ -43,7 +43,7 @@ fun TransferType.toUi(): TransferTypeUi = when (this) {
         type = this,
         label = R.string.pay_tab_by_phone,
         placeholder = R.string.pay_input_phone,
-        icon = Icons.Default.PhoneAndroid
+        icon = Icons.Default.Phone
     )
 }
 
@@ -52,7 +52,7 @@ val transferTypes: List<TransferTypeUi> = TransferType.entries.map { it.toUi() }
 data class TransferMethodUi(
     val type: TransferMethod,
     @StringRes val title: Int,
-    val icon: ImageVector,
+    val icon: Any,
     val action: PaymentsAction
 )
 
@@ -60,7 +60,7 @@ fun TransferMethod.toUi(): TransferMethodUi = when (this) {
     TransferMethod.M10 -> TransferMethodUi(
         type = this,
         title = R.string.pay_opt_m10,
-        icon = Icons.Default.PhoneAndroid,
+        icon = R.drawable.ic_m10,
         action = PaymentsAction.TRANSFER_M10
     )
     TransferMethod.DOMESTIC_ACCOUNTS -> TransferMethodUi(
@@ -84,7 +84,7 @@ fun TransferMethod.toUi(): TransferMethodUi = when (this) {
     TransferMethod.ANIPAY -> TransferMethodUi(
         type = this,
         title = R.string.pay_opt_anipay,
-        icon = Icons.Default.SwapHoriz,
+        icon = R.drawable.anipay,
         action = PaymentsAction.ANIPAY
     )
 
@@ -95,12 +95,12 @@ val transferMethods: List<TransferMethodUi> = TransferMethod.entries.map { it.to
 data class PaymentsCategoryUi(
     val type: PaymentsCategoryType,
     @StringRes val title: Int,
-    val icon: ImageVector
+    val icon: Any
 )
 
 fun PaymentsCategoryType.toUi(): PaymentsCategoryUi = when (this) {
     PaymentsCategoryType.MOBILE_OPERATORS -> PaymentsCategoryUi(this, R.string.pay_cat_mobile, Icons.Default.PhoneAndroid)
-    PaymentsCategoryType.BAKIKART -> PaymentsCategoryUi(this, R.string.pay_cat_bakikart, Icons.Default.CreditCard)
+    PaymentsCategoryType.BAKIKART -> PaymentsCategoryUi(this, R.string.pay_cat_bakikart, R.drawable.bakikart)
     PaymentsCategoryType.INTERNET -> PaymentsCategoryUi(this, R.string.pay_cat_internet, Icons.Default.Wifi)
     PaymentsCategoryType.TV -> PaymentsCategoryUi(this, R.string.pay_cat_tv, Icons.Default.Tv)
     PaymentsCategoryType.TELEPHONE -> PaymentsCategoryUi(this, R.string.pay_cat_telephone, Icons.Default.Phone)

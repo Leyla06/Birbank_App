@@ -1,5 +1,6 @@
 package com.example.birbank_app.presentation.screen.transfers
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -38,6 +39,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -45,6 +48,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.birbank_app.R
+import com.example.birbank_app.domain.model.BankBins
 import com.example.birbank_app.domain.model.BankCard
 import com.example.birbank_app.domain.model.TransferCurrency
 import com.example.birbank_app.domain.model.TransferPurpose
@@ -56,6 +60,7 @@ import com.example.birbank_app.presentation.utils.formatMoney
 @Composable
 fun TransferTargetRow(target: String, type: TransferType, modifier: Modifier = Modifier) {
     val colors = BirTheme.colors
+    val bank = if (type == TransferType.TO_CARD) BankBins.find(target) else null
     val title = if (type == TransferType.TO_CARD) "• ${target.takeLast(4)}" else target
     Row(
         modifier = modifier
@@ -63,22 +68,38 @@ fun TransferTargetRow(target: String, type: TransferType, modifier: Modifier = M
             .padding(horizontal = 16.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(
-            modifier = Modifier
-                .size(44.dp)
-                .clip(RoundedCornerShape(12.dp))
-                .background(colors.surface),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = Icons.Default.CreditCard,
-                contentDescription = null,
-                tint = colors.brand,
-                modifier = Modifier.size(22.dp)
+        if (bank != null) {
+            Image(
+                painter = painterResource(bankLogo(bank.code)),
+                contentDescription = bank.name,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(RoundedCornerShape(12.dp))
             )
+        } else {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(colors.surface),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.CreditCard,
+                    contentDescription = null,
+                    tint = colors.brand,
+                    modifier = Modifier.size(22.dp)
+                )
+            }
         }
         Spacer(Modifier.width(12.dp))
-        Text(text = title, fontSize = 18.sp, color = colors.textPrimary)
+        Column {
+            Text(text = title, fontSize = 18.sp, color = colors.textPrimary)
+            if (bank != null) {
+                Text(text = bank.name, fontSize = 14.sp, color = colors.textSecondary)
+            }
+        }
     }
 }
 

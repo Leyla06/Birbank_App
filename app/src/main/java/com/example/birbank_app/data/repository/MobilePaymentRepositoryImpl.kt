@@ -1,5 +1,6 @@
 package com.example.birbank_app.data.repository
 
+import com.example.birbank_app.core.DemoConfig
 import com.example.birbank_app.core.suspendRunCatching
 import com.example.birbank_app.domain.model.Contact
 import com.example.birbank_app.domain.model.MobileLastPayment
@@ -26,7 +27,7 @@ class MobilePaymentRepositoryImpl @Inject constructor(
                 MobileLastPayment(
                     id = "lp_1",
                     title = "",
-                    phone = "+994775036105",
+                    phone = DemoConfig.LAST_PAID_NUMBER,
                     lastPaidAtMillis = 1_700_000_000_000L
                 )
             )
@@ -36,9 +37,11 @@ class MobilePaymentRepositoryImpl @Inject constructor(
         val loaded = suspendRunCatching { contactsRepository.getContacts() }.getOrDefault(emptyList())
         emit(loaded)
     }
+
     override fun observeMobilePaymentCatalog(userPhone: String): Flow<MobilePaymentCatalog> {
         val key = userPhone.ifBlank { "default" }
-        val resolvedMyNumber = if (userPhone.isBlank()) "+994559301593" else normalizePhoneWithPlus(userPhone)
+        val resolvedMyNumber =
+            if (userPhone.isBlank()) DemoConfig.MY_NUMBER else normalizePhoneWithPlus(userPhone)
         return combine(
             lastPaymentsByUser,
             contactsFlow

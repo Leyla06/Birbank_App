@@ -50,42 +50,41 @@ fun CardsSection(
             addDescription = stringResource(R.string.home_add_card)
         )
         Spacer(modifier = Modifier.height(8.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             cards.forEach { card ->
-                Card(
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
-                        .clickable { onCardClick(card.id) },
-                    shape = RoundedCornerShape(16.dp),
-                    colors = CardDefaults.cardColors(containerColor = colors.surface)
+                        .clickable { onCardClick(card.id) }
+                        .padding(vertical = 8.dp),
+                    verticalAlignment = Alignment.Top
                 ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 14.dp, vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Box {
-                            BankCardThumb(last4 = card.maskedNumber.takeLast(4))
-                            if (card.isBlocked) {
-                                CardBlockedBadge(
-                                    modifier = Modifier
-                                        .align(Alignment.Center)
-                                        .padding(2.dp)
-                                )
-                            }
-                        }
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Column(modifier = Modifier.weight(1f)) {
-                            MoneyText(amount = card.balance, currency = card.currency)
-                            Spacer(modifier = Modifier.height(2.dp))
-                            Text(
-                                text = card.name,
-                                fontSize = 13.sp,
-                                color = colors.textSecondary
+                    Box {
+                        BankCardThumb(
+                            last4 = card.maskedNumber.takeLast(4)
+                        )
+                        if (card.isBlocked) {
+                            CardBlockedBadge(
+                                modifier = Modifier
+                                    .align(Alignment.Center)
+                                    .padding(2.dp)
                             )
                         }
+                    }
+                    Spacer(modifier = Modifier.width(14.dp))
+                    Column(
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        MoneyText(
+                            amount = card.balance,
+                            currency = card.currency
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = card.name,
+                            fontSize = 13.sp,
+                            color = colors.textSecondary
+                        )
                     }
                 }
             }

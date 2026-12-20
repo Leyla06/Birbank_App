@@ -1,5 +1,7 @@
 package com.example.birbank_app.presentation.screen.benefits
 
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -36,6 +38,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -74,28 +77,33 @@ private fun PartnerLogo(
     background: Color,
     shape: Shape,
     modifier: Modifier = Modifier,
-    textSize: TextUnit = 24.sp
+    textSize: TextUnit = 24.sp,
+    @DrawableRes logoRes: Int? = null
 ) {
     val colors = BirTheme.colors
     val textColor = if (background == colors.chip) colors.textSecondary else Color.White
     Box(
-        modifier = modifier
-            .clip(shape)
-            .background(background),
+        modifier = modifier.clip(shape).background(background),
         contentAlignment = Alignment.Center
     ) {
-        Text(
-            text = name.trim().take(2).uppercase(),
-            fontSize = textSize,
-            fontWeight = FontWeight.Bold,
-            color = textColor
-        )
-        if (logoUrl.isNotBlank()) {
-            AsyncImage(
+        when {
+            logoRes != null -> Image(
+                painter = painterResource(logoRes),
+                contentDescription = name,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            logoUrl.isNotBlank() -> AsyncImage(
                 model = logoUrl,
                 contentDescription = name,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
+            )
+            else -> Text(
+                text = name.trim().take(2).uppercase(),
+                fontSize = textSize,
+                fontWeight = FontWeight.Bold,
+                color = textColor
             )
         }
     }
@@ -164,7 +172,8 @@ private fun SpecialOfferItem(offer: SpecialOffer, onClick: () -> Unit) {
                 background = parseHexColor(offer.backgroundHex) ?: colors.chip,
                 shape = RoundedCornerShape(28.dp),
                 modifier = Modifier.size(110.dp),
-                textSize = 30.sp
+                textSize = 30.sp,
+                logoRes = partnerLogoRes(offer.name)
             )
             if (offer.cashbackText.isNotBlank()) {
                 CashbackBadge(
@@ -189,7 +198,6 @@ private fun SpecialOfferItem(offer: SpecialOffer, onClick: () -> Unit) {
 @Composable
 fun EcosystemSection(
     categories: List<BenefitCategory>,
-    partnersCount: Int,
     onSeeAllClick: () -> Unit,
     onCategoryClick: (BenefitCategory) -> Unit
 ) {
@@ -303,8 +311,7 @@ private fun CategoryCard(category: BenefitCategory, onClick: () -> Unit) {
                     )
                 } else {
                     LogoStack(
-                        logos = category.partnerLogos,
-                        moreCount = category.moreCount
+                        logos = category.partnerLogos
                     )
                 }
             }
@@ -313,40 +320,26 @@ private fun CategoryCard(category: BenefitCategory, onClick: () -> Unit) {
 }
 
 @Composable
-private fun LogoStack(logos: List<String>, moreCount: Int) {
+private fun LogoStack(logos: List<String>) {
     val colors = BirTheme.colors
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Row(horizontalArrangement = Arrangement.spacedBy((-8).dp)) {
-            logos.take(3).forEach { url ->
-                Box(
-                    modifier = Modifier
-                        .size(26.dp)
-                        .clip(CircleShape)
-                        .background(colors.chip)
-                        .border(2.dp, colors.surface, CircleShape)
-                ) {
-                    if (url.isNotBlank()) {
-                        AsyncImage(
-                            model = url,
-                            contentDescription = null,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier.fillMaxSize()
-                        )
-                    }
+    Row(horizontalArrangement = Arrangement.spacedBy((-8).dp)) {
+        logos.take(3).forEach { url ->
+            Box(
+                modifier = Modifier
+                    .size(26.dp)
+                    .clip(CircleShape)
+                    .background(colors.chip)
+                    .border(2.dp, colors.surface, CircleShape)
+            ) {
+                if (url.isNotBlank()) {
+                    AsyncImage(
+                        model = url,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
+                    )
                 }
             }
-        }
-        if (moreCount > 0) {
-            Spacer(modifier = Modifier.width(6.dp))
-            Text(
-                text = "+$moreCount",
-                fontSize = 12.sp,
-                color = colors.textPrimary,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(50.dp))
-                    .background(colors.chip)
-                    .padding(horizontal = 8.dp, vertical = 3.dp)
-            )
         }
     }
 }

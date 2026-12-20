@@ -3,6 +3,8 @@ package com.example.birbank_app.presentation.screen.transfers
 import androidx.lifecycle.SavedStateHandle
 import com.example.birbank_app.core.UiState
 import com.example.birbank_app.core.dataOrNull
+import com.example.birbank_app.domain.model.BankBins
+import com.example.birbank_app.domain.model.BankInfo
 import com.example.birbank_app.domain.model.Contact
 import com.example.birbank_app.domain.model.PhoneNumber.normalizePhone
 import com.example.birbank_app.domain.model.Recipient
@@ -35,6 +37,9 @@ data class TransferRecipientUiState(
         }
     val target: String
         get() = if (selectedType == TransferType.TO_CARD) input else normalizePhone(input)
+
+    val bank: BankInfo?
+        get() = if (selectedType == TransferType.TO_CARD) BankBins.find(input) else null
     val filteredContacts: List<Contact>
         get() {
             val all = contacts.dataOrNull.orEmpty()

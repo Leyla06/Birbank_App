@@ -280,6 +280,7 @@ fun OrderProductsSection(
     }
 }
 
+
 @Composable
 private fun ProductCard(
     tab: ProductTabUi,
@@ -289,18 +290,24 @@ private fun ProductCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .height(172.dp)
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = colors.surface),
-        border = BorderStroke(1.dp, colors.outline.copy(alpha = 0.3f))
+        colors = CardDefaults.cardColors(
+            containerColor = colors.surface
+        ),
+        border = BorderStroke(
+            1.dp,
+            colors.outline.copy(alpha = 0.3f)
+        )
     ) {
         Box(
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxWidth()
                 .padding(16.dp)
         ) {
-            Column(modifier = Modifier.fillMaxWidth(0.65f)) {
+            Column(
+                modifier = Modifier.fillMaxWidth(0.65f)
+            ) {
                 Text(
                     text = stringResource(tab.title),
                     fontSize = 18.sp,
@@ -326,7 +333,10 @@ private fun ProductCard(
                     .clip(RoundedCornerShape(16.dp))
                     .background(
                         Brush.linearGradient(
-                            listOf(colors.brand, colors.brand.copy(alpha = 0.35f))
+                            listOf(
+                                colors.brand,
+                                colors.brand.copy(alpha = 0.35f)
+                            )
                         )
                     ),
                 contentAlignment = Alignment.Center
@@ -341,6 +351,7 @@ private fun ProductCard(
         }
     }
 }
+
 @Composable
 fun MoreServicesList(onActionClick: (MoreAction) -> Unit) {
     val colors = BirTheme.colors
@@ -366,7 +377,7 @@ fun MoreServicesList(onActionClick: (MoreAction) -> Unit) {
             onClick = { onActionClick(MoreAction.INSURANCE) }
         )
         MoreRow(
-            icon = Icons.Default.SmartToy,
+            icon = R.drawable.ninja,
             title = stringResource(R.string.more_svc_ninja),
             iconBackground = colors.surface,
             onClick = { onActionClick(MoreAction.NINJA) }
@@ -382,7 +393,7 @@ fun MoreServicesList(onActionClick: (MoreAction) -> Unit) {
 
 @Composable
 private fun MoreRow(
-    icon: ImageVector,
+    icon: Any,
     title: String,
     iconBackground: Color,
     onClick: () -> Unit,
@@ -405,12 +416,21 @@ private fun MoreRow(
                 .background(iconBackground),
             contentAlignment = Alignment.Center
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = colors.brand,
-                modifier = Modifier.size(24.dp)
-            )
+            when (val icon = icon) {
+                is ImageVector -> Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = colors.brand,
+                    modifier = Modifier.size(24.dp)
+                )
+
+                is Int -> Icon(
+                    painter = painterResource(id = icon),
+                    contentDescription = null,
+                    tint = colors.brand,
+                    modifier = Modifier.size(24.dp)
+                )
+            }
         }
         Spacer(modifier = Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {

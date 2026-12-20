@@ -13,16 +13,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CreditCard
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -31,6 +28,7 @@ import com.example.birbank_app.domain.model.Loan
 import com.example.birbank_app.presentation.theme.BirTheme
 import com.example.birbank_app.presentation.utils.formatMoney
 import com.example.birbank_app.R
+
 
 @Composable
 fun LoansSection(
@@ -48,49 +46,40 @@ fun LoansSection(
         Spacer(modifier = Modifier.height(8.dp))
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             loans.forEach { loan ->
-                Card(
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(16.dp))
-                        .clickable { onLoanClick(loan.id) },
-                    shape = RoundedCornerShape(16.dp),
-                    colors = CardDefaults.cardColors(containerColor = colors.surface)
+                        .clickable { onLoanClick(loan.id) }
+                        .padding(horizontal = 4.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.Top
                 ) {
-                    Row(
+                    Box(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 14.dp, vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                            .size(width = 64.dp, height = 48.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(colors.chip),
+                        contentAlignment = Alignment.Center
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = loan.remainingAmount.formatMoney(),
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = colors.textPrimary
-                            )
-                            Spacer(modifier = Modifier.height(2.dp))
-                            Text(
-                                text = "${loan.title} • Növbəti ödəniş: ${loan.nextPaymentDate}",
-                                fontSize = 12.sp,
-                                color = colors.textSecondary
-                            )
-                        }
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Box(
-                            modifier = Modifier
-                                .size(width = 48.dp, height = 34.dp)
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(colors.chip),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.CreditCard,
-                                contentDescription = null,
-                                tint = colors.brand,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
+                        Icon(
+                            painter = painterResource(R.drawable.birbank_cart),
+                            contentDescription = null,
+                            modifier = Modifier.size(24.dp),
+                            tint = colors.brand
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        MoneyText(
+                            amount = loan.remainingAmount,
+                            currency = loan.currency
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = "${loan.title} • Növbəti ödəniş: ${loan.nextPaymentDate}",
+                            fontSize = 12.sp,
+                            color = colors.textSecondary
+                        )
                     }
                 }
             }

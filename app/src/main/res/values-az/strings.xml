@@ -83,9 +83,9 @@
     <string name="svc_esim">eSIM al</string>
     <string name="svc_documents">Sənəd sifariş et</string>
     <string name="svc_branches">Filial və bankomatlar</string>
-    <string name="home_savings_title">Yığımlar</string>
-    <string name="home_savings_income">10,5%-dək gəlir</string>
-    <string name="home_savings_desc">Pulunuzu yığım hesabında saxlayın və gəlir qazanın</string>
+    <string name="home_savings_title">Əmanətlər</string>
+    <string name="home_savings_income">Download Birbank Invest</string>
+    <string name="home_savings_desc">Explore local and global shares with ease.</string>
     <string name="home_loan_remaining">Qalıq borc</string>
     <string name="home_loan_next_payment">Növbəti ödəniş: %1$s</string>
     <string name="home_mobile_numbers">Mobil nömrələr</string>
@@ -455,4 +455,5 @@
     <string name="link_card_invalid_number">Kart nömrəsi yanlışdır</string>
     <string name="link_card_invalid_expiry">Müddət yanlışdır və ya bitib</string>
     <string name="link_card_duplicate">Bu kart artıq əlavə olunub</string>
+    <string name="transfer_country_and_bank">Ölkə və bank</string>
 </resources>

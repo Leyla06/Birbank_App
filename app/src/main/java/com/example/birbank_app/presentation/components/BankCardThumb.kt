@@ -19,17 +19,17 @@ import androidx.compose.ui.unit.sp
 fun BankCardThumb(last4: String, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
-            .size(width = 56.dp, height = 36.dp)
+            .size(width = 64.dp, height = 44.dp)
             .clip(RoundedCornerShape(6.dp))
             .background(Color(0xFF2B2B2E)),
-        contentAlignment = Alignment.BottomStart
+        contentAlignment = Alignment.BottomEnd
     ) {
         Text(
             text = "•$last4",
             fontSize = 9.sp,
             fontWeight = FontWeight.Medium,
             color = Color.White,
-            modifier = Modifier.padding(start = 6.dp, bottom = 4.dp)
+            modifier = Modifier.padding(bottom = 2.dp, end = 4.dp),
         )
     }
 }

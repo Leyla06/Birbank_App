@@ -1,7 +1,9 @@
 package com.example.birbank_app.presentation.screen.payments
 
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -11,6 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -39,7 +42,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -48,8 +55,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.birbank_app.R
 import com.example.birbank_app.core.UiState
+import com.example.birbank_app.domain.model.BankBins
+import com.example.birbank_app.domain.model.PhoneNumber
 import com.example.birbank_app.domain.model.Recipient
 import com.example.birbank_app.domain.model.TransferType
+import com.example.birbank_app.presentation.components.operatorLogo
+import com.example.birbank_app.presentation.screen.transfers.bankLogo
 import com.example.birbank_app.presentation.theme.BirTheme
 
 private val ScreenPadding = 16.dp
@@ -187,12 +198,28 @@ fun TransferTypeChip(item: TransferTypeUi, selected: Boolean, onClick: () -> Uni
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
-            imageVector = item.icon,
-            contentDescription = null,
-            tint = if (selected) colors.textPrimary else colors.textSecondary,
-            modifier = Modifier.size(16.dp)
-        )
+        when (val icon = item.icon) {
+            is ImageVector -> {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = if (selected) colors.textPrimary
+                    else colors.textSecondary,
+                    modifier = Modifier.size(16.dp)
+                )
+            }
+            is Painter -> {
+                Image(
+                    painter = icon,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
+                    colorFilter = ColorFilter.tint(
+                        if (selected) colors.textPrimary
+                        else colors.textSecondary
+                    )
+                )
+            }
+        }
         Spacer(Modifier.width(6.dp))
         Text(
             text = stringResource(item.label),
@@ -254,13 +281,14 @@ fun RecipientItem(
     title: String,
     icon: ImageVector,
     highlighted: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    @DrawableRes logoRes: Int? = null
 ) {
     val colors = BirTheme.colors
     val shape = RoundedCornerShape(16.dp)
     Column(
         modifier = Modifier
-            .width(64.dp)
+            .width(72.dp)
             .clip(RoundedCornerShape(12.dp))
             .clickable(onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -275,12 +303,21 @@ fun RecipientItem(
                 ),
             contentAlignment = Alignment.Center
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = if (highlighted) colors.brand else colors.textPrimary,
-                modifier = Modifier.size(26.dp)
-            )
+            if (logoRes != null) {
+                Image(
+                    painter = painterResource(logoRes),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
+            } else {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = if (highlighted) colors.brand else colors.textPrimary,
+                    modifier = Modifier.size(26.dp)
+                )
+            }
         }
         Spacer(Modifier.height(6.dp))
         Text(
@@ -331,14 +368,14 @@ fun RecipientsRow(
                     )
                 }
             }
-
             is UiState.Success -> items(recipients.data, key = { it.id }) { recipient ->
                 RecipientItem(
                     title = recipient.displayTitle(),
                     icon = if (recipient.type == TransferType.TO_CARD) Icons.Default.CreditCard
                     else Icons.Default.PhoneAndroid,
                     highlighted = false,
-                    onClick = { onRecipientClick(recipient) }
+                    onClick = { onRecipientClick(recipient) },
+                    logoRes = recipient.logoRes()
                 )
             }
         }
@@ -372,7 +409,25 @@ private fun RecipientItemSkeleton() {
 @Composable
 private fun Recipient.displayTitle(): String = name ?: when (type) {
     TransferType.TO_CARD -> "${stringResource(R.string.recipient_card)}\n•${target.takeLast(4)}"
-    TransferType.BY_PHONE -> target
+    TransferType.BY_PHONE -> phoneTitle(target)
+}
+
+private fun phoneTitle(target: String): String {
+    val n = PhoneNumber.normalizePhone(target)
+    if (n.length != PhoneNumber.NATIONAL_LENGTH) return target
+    return "+994 ${n.take(2)}\n${n.substring(2, 5)} ${n.substring(5, 7)} ${n.substring(7, 9)}"
+}
+
+@DrawableRes
+private fun Recipient.logoRes(): Int? = when (type) {
+    TransferType.TO_CARD ->
+        BankBins.find(target)
+            ?.let { bankLogo(it.code) }
+            ?.takeIf { it != R.drawable.bank }
+    TransferType.BY_PHONE ->
+        operatorLogo(
+            PhoneNumber.operatorOf(PhoneNumber.normalizePhone(target)).ifBlank { null }
+        )
 }
 
 @Composable
@@ -383,7 +438,6 @@ fun TransferMethodsList(onActionClick: (PaymentsAction) -> Unit) {
             PaymentRow(
                 icon = method.icon,
                 title = stringResource(method.title),
-                iconBackground = colors.surface,
                 onClick = { onActionClick(method.action) }
             )
         }
@@ -398,18 +452,17 @@ fun PaymentCategoriesList(onCategoryClick: (PaymentsCategoryType) -> Unit) {
             PaymentRow(
                 icon = category.icon,
                 title = stringResource(category.title),
-                iconBackground = colors.surface,
                 onClick = { onCategoryClick(category.type) }
             )
         }
     }
 }
 
+
 @Composable
 private fun PaymentRow(
-    icon: ImageVector,
+    icon: Any,
     title: String,
-    iconBackground: Color,
     onClick: () -> Unit
 ) {
     val colors = BirTheme.colors
@@ -418,24 +471,38 @@ private fun PaymentRow(
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
+            .padding(horizontal = 12.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(
-            modifier = Modifier
-                .size(40.dp)
-                .clip(CircleShape)
-                .background(iconBackground),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = colors.brand,
-                modifier = Modifier.size(22.dp)
-            )
+        when (val paymentIcon = icon) {
+            is ImageVector -> {
+                Icon(
+                    imageVector = paymentIcon,
+                    contentDescription = null,
+                    tint = colors.brand,
+                    modifier = Modifier.size(26.dp)
+                )
+            }
+            is Painter -> {
+                Image(
+                    painter = paymentIcon,
+                    contentDescription = null,
+                    modifier = Modifier.size(26.dp)
+                )
+            }
+            is Int -> {
+                Image(
+                    painter = painterResource(paymentIcon),
+                    contentDescription = null,
+                    modifier = Modifier.size(26.dp)
+                )
+            }
         }
-        Spacer(Modifier.width(12.dp))
-        Text(text = title, fontSize = 16.sp, color = colors.textPrimary)
+        Spacer(Modifier.width(14.dp))
+        Text(
+            text = title,
+            fontSize = 16.sp,
+            color = colors.textPrimary
+        )
     }
 }

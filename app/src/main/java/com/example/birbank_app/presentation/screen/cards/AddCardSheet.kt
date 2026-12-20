@@ -206,7 +206,6 @@ private fun Hero(onOrderFreeClick: () -> Unit) {
 private fun Products() {
     val colors = BirTheme.colors
     var selected by remember { mutableStateOf(CardCategoryUi.DAILY) }
-
     Row(
         modifier = Modifier.padding(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -255,8 +254,12 @@ private fun ProductCard(product: CardProductUi) {
                 modifier = Modifier.size(48.dp).clip(RoundedCornerShape(6.dp))
             )
             Spacer(Modifier.width(10.dp))
-            Column {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     Text(
                         text = product.name,
                         fontSize = 14.sp,
@@ -277,13 +280,18 @@ private fun ProductCard(product: CardProductUi) {
                     }
                 }
                 Text(
-                    text = stringResource(R.string.add_card_limit, product.limit.groupThousands()),
+                    text = stringResource(
+                        R.string.add_card_limit,
+                        product.limit.groupThousands()
+                    ),
                     fontSize = 11.sp,
+                    lineHeight = 13.sp,
                     color = colors.textSecondary
                 )
                 Text(
                     text = stringResource(product.description),
                     fontSize = 11.sp,
+                    lineHeight = 13.sp,
                     color = colors.textSecondary
                 )
             }
@@ -302,7 +310,7 @@ private fun ActionList(onSelect: (LinkCardMode) -> Unit) {
             .padding(vertical = 4.dp)
     ) {
         ActionRow(
-            painter = painterResource(R.drawable.doc_ic),
+            painter = painterResource(R.drawable.telebeplus_card),
             title = R.string.add_card_salary,
             subtitle = R.string.add_card_salary_sub,
             onClick = { onSelect(LinkCardMode.ACTIVATE_SALARY_CARD) }
@@ -340,19 +348,25 @@ private fun ActionRow(
         Image(
             painter = painter,
             contentDescription = null,
-            modifier = Modifier.size(36.dp)
+            modifier = Modifier.size(40.dp)
         )
         Spacer(Modifier.width(12.dp))
-        Column(modifier = Modifier.weight(1f)) {
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(1.dp)
+        ) {
             Text(
                 text = stringResource(title),
                 fontSize = 14.sp,
+                lineHeight = 16.sp,
                 fontWeight = FontWeight.Medium,
                 color = colors.textPrimary
             )
+
             Text(
                 text = stringResource(subtitle),
                 fontSize = 11.sp,
+                lineHeight = 13.sp,
                 color = colors.textSecondary
             )
         }

@@ -7,6 +7,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -25,7 +27,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -144,8 +148,25 @@ fun TransferRecipientScreen(
                 onValueChange = onInputChange,
                 type = state.selectedType.toUi(),
                 focusRequester = focusRequester,
-                onDone = onContinue
+                onDone = onContinue,
+                bank = state.bank
             )
+        }
+        item {
+            state.bank?.let { bank ->
+                Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+                    Text(
+                        text = stringResource(R.string.transfer_country_and_bank),
+                        fontSize = 14.sp,
+                        color = BirTheme.colors.textSecondary
+                    )
+                    Text(
+                        text = "${bank.country}, ${bank.name}",
+                        fontSize = 16.sp,
+                        color = BirTheme.colors.textPrimary
+                    )
+                }
+            }
         }
         item { Spacer(Modifier.height(24.dp)) }
         item {

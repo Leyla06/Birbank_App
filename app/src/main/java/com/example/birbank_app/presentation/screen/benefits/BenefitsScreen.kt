@@ -150,7 +150,6 @@ private fun LazyListScope.benefitsContent(
             Spacer(Modifier.height(24.dp))
             EcosystemSection(
                 categories = benefits.categories,
-                partnersCount = benefits.partnersCount,
                 onSeeAllClick = onSeeAllClick,
                 onCategoryClick = onCategoryClick
             )

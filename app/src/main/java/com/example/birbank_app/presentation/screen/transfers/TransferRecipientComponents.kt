@@ -2,6 +2,7 @@ package com.example.birbank_app.presentation.screen.transfers
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -34,6 +35,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
@@ -47,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.birbank_app.R
 import com.example.birbank_app.core.UiState
+import com.example.birbank_app.domain.model.BankInfo
 import com.example.birbank_app.domain.model.Recipient
 import com.example.birbank_app.domain.model.TransferType
 import com.example.birbank_app.presentation.screen.payments.PaymentsSectionTitle
@@ -61,7 +65,7 @@ fun TransferTopBar(
     modifier: Modifier = Modifier,
     backInCircle: Boolean = false,
     showInfo: Boolean = false,
-    onInfoClick: () -> Unit = {}
+    onInfoClick: () -> Unit = {},
 ) {
     val colors = BirTheme.colors
     Box(
@@ -111,7 +115,8 @@ fun TransferRecipientInput(
     type: TransferTypeUi,
     focusRequester: FocusRequester,
     onDone: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    bank: BankInfo? = null
 ) {
     val colors = BirTheme.colors
     val shape = RoundedCornerShape(16.dp)
@@ -125,19 +130,30 @@ fun TransferRecipientInput(
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(
-            modifier = Modifier
-                .size(32.dp)
-                .clip(RoundedCornerShape(8.dp))
-                .background(colors.brand),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = Icons.Default.SwapHoriz,
-                contentDescription = null,
-                tint = colors.onBrand,
-                modifier = Modifier.size(18.dp)
+        if (bank != null) {
+            Image(
+                painter = painterResource(bankLogo(bank.code)),
+                contentDescription = bank.name,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .size(32.dp)
+                    .clip(RoundedCornerShape(8.dp))
             )
+        } else {
+            Box(
+                modifier = Modifier
+                    .size(32.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(colors.brand),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.SwapHoriz,
+                    contentDescription = null,
+                    tint = colors.onBrand,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
         }
         Spacer(Modifier.width(12.dp))
         BasicTextField(

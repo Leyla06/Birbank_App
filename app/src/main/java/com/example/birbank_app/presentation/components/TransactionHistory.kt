@@ -1,6 +1,7 @@
 package com.example.birbank_app.presentation.components
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,13 +24,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.example.birbank_app.R
+import com.example.birbank_app.presentation.screen.transfers.bankLogo
 import com.example.birbank_app.presentation.theme.BirTheme
 import com.example.birbank_app.presentation.utils.shimmer
 
@@ -118,16 +123,43 @@ private fun TransactionRow(item: TransactionItemUi, showCardTag: Boolean) {
                 .background(colors.surface),
             contentAlignment = Alignment.Center
         ) {
-            Icon(item.icon, contentDescription = null, tint = colors.brand, modifier = Modifier.size(22.dp))
-            if (item.iconUrl != null) {
-                AsyncImage(
-                    model = item.iconUrl,
+            val logo = item.logoRes
+            if (logo != null) {
+                Image(
+                    painter = painterResource(logo),
                     contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .clip(CircleShape)
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.fillMaxSize().clip(CircleShape)
                 )
+            } else {
+                when (val icon = item.icon) {
+                    is ImageVector -> Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        tint = colors.brand,
+                        modifier = Modifier.size(22.dp)
+                    )
+                    is Int -> Icon(
+                        painter = painterResource(icon),
+                        contentDescription = null,
+                        tint = colors.brand,
+                        modifier = Modifier.size(22.dp)
+                    )
+                    is Painter -> Icon(
+                        painter = icon,
+                        contentDescription = null,
+                        tint = colors.brand,
+                        modifier = Modifier.size(22.dp)
+                    )
+                }
+                if (item.iconUrl != null) {
+                    AsyncImage(
+                        model = item.iconUrl,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize().clip(CircleShape)
+                    )
+                }
             }
         }
         Spacer(Modifier.width(12.dp))

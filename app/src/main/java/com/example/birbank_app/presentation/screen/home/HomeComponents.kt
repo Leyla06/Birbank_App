@@ -23,11 +23,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Payments
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Icon
@@ -39,7 +36,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -180,8 +176,8 @@ fun EdvChip(text: String? = null, onClick: () -> Unit = {}) {
     val colors = BirTheme.colors
     Row(
         modifier = Modifier
-            .height(36.dp)
-            .clip(RoundedCornerShape(50.dp))
+            .height(40.dp)
+            .clip(RoundedCornerShape(56.dp))
             .background(colors.surface)
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp),
@@ -191,12 +187,12 @@ fun EdvChip(text: String? = null, onClick: () -> Unit = {}) {
             painter = painterResource(R.drawable.edvicon),
             contentDescription = null,
             tint = colors.link,
-            modifier = Modifier.size(16.dp)
+            modifier = Modifier.size(20.dp)
         )
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(6.dp))
         Text(
             text = text ?: stringResource(R.string.home_edv),
-            fontSize = 14.sp,
+            fontSize = 12.sp,
             fontWeight = FontWeight.Medium,
             color = colors.textPrimary
         )
@@ -208,22 +204,22 @@ fun CashbackChip(onClick: () -> Unit = {}) {
     val colors = BirTheme.colors
     Row(
         modifier = Modifier
-            .height(36.dp)
-            .clip(RoundedCornerShape(50.dp))
+            .height(40.dp)
+            .clip(RoundedCornerShape(56.dp))
             .background(colors.surface)
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
+        Image(
             painter = painterResource(R.drawable.birbonus),
             contentDescription = null,
-            modifier = Modifier.size(16.dp)
+            modifier = Modifier.size(20.dp)
         )
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(6.dp))
         Text(
             text = "0.0",
-            fontSize = 14.sp,
+            fontSize = 12.sp,
             fontWeight = FontWeight.Medium,
             color = colors.textPrimary
         )
@@ -235,13 +231,13 @@ enum class HomeQuickAction { TRANSFERS, PAYMENTS, HISTORY }
 data class HomeQuickActionUi(
     val action: HomeQuickAction,
     @StringRes val label: Int,
-    val icon: ImageVector
+    val icon: Int
 )
 
 fun HomeQuickAction.toUi(): HomeQuickActionUi = when (this) {
-    HomeQuickAction.TRANSFERS -> HomeQuickActionUi(this, R.string.home_quick_transfers, Icons.Default.Payments)
-    HomeQuickAction.PAYMENTS -> HomeQuickActionUi(this, R.string.home_quick_payments, Icons.Default.AccountBalanceWallet)
-    HomeQuickAction.HISTORY -> HomeQuickActionUi(this, R.string.home_quick_history, Icons.Default.History)
+    HomeQuickAction.TRANSFERS -> HomeQuickActionUi(this, R.string.home_quick_transfers, R.drawable.transfer)
+    HomeQuickAction.PAYMENTS -> HomeQuickActionUi(this, R.string.home_quick_payments, R.drawable.wallet)
+    HomeQuickAction.HISTORY -> HomeQuickActionUi(this, R.string.home_quick_history, R.drawable.history)
 }
 
 val homeQuickActions: List<HomeQuickActionUi> = HomeQuickAction.entries.map { it.toUi() }
@@ -264,7 +260,7 @@ fun HomeQuickActionsRow(onActionClick: (HomeQuickAction) -> Unit) {
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Icon(
-                    imageVector = item.icon,
+                    painter = painterResource(id = item.icon),
                     contentDescription = null,
                     tint = colors.brand,
                     modifier = Modifier.size(24.dp)
@@ -296,8 +292,8 @@ fun HomeSectionHeader(
     ) {
         Text(
             text = stringResource(title),
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Medium,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Normal,
             color = colors.textSecondary
         )
         if (onAddClick != null) {
@@ -306,7 +302,7 @@ fun HomeSectionHeader(
                     imageVector = Icons.Default.Add,
                     contentDescription = addDescription,
                     tint = colors.brand,
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(12.dp)
                 )
             }
         } else {

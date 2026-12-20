@@ -1,5 +1,6 @@
 package com.example.birbank_app.presentation.components
 
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -35,11 +36,12 @@ data class TransactionItemUi(
     val title: String,
     val timeText: String,
     @StringRes val categoryLabel: Int,
-    val icon: ImageVector,
+    val icon: Any,
     val iconUrl: String?,
     val amountText: String,
     val isIncome: Boolean,
-    val cardLast4: String? = null
+    val cardLast4: String? = null,
+    @DrawableRes val logoRes: Int? = null
 )
 
 data class TransactionDayUi(
